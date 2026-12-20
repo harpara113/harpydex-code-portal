@@ -36,13 +36,43 @@
 
     sput-object p1, LQ1/VolumeFlyout;->b:Landroid/view/WindowManager;
 
-    # Remove an older instance before replacing it.
+    # Reset the dismissal timer for every volume-key event.
     sget-object v0, LQ1/VolumeFlyout;->c:Landroid/os/Handler;
     sget-object v1, LQ1/VolumeFlyout;->d:Ljava/lang/Runnable;
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
+    # Reuse the current view instead of repeatedly removing and inflating it.
     sget-object v0, LQ1/VolumeFlyout;->a:Landroid/view/View;
     if-eqz v0, :inflate_view
+
+    sget-object v6, LQ1/VolumeFlyout;->e:Landroid/widget/SeekBar;
+    if-eqz v6, :replace_view
+
+    const-string v1, "audio"
+    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    move-result-object v7
+    check-cast v7, Landroid/media/AudioManager;
+
+    if-eqz v7, :replace_view
+
+    const/4 v1, 0x3
+    invoke-virtual {v7, v1}, Landroid/media/AudioManager;->getStreamMaxVolume(I)I
+    move-result v2
+    invoke-virtual {v6, v2}, Landroid/widget/ProgressBar;->setMax(I)V
+
+    invoke-virtual {v7, v1}, Landroid/media/AudioManager;->getStreamVolume(I)I
+    move-result v2
+    invoke-virtual {v6, v2}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    sget-object v0, LQ1/VolumeFlyout;->c:Landroid/os/Handler;
+    sget-object v1, LQ1/VolumeFlyout;->d:Ljava/lang/Runnable;
+    const-wide/16 v2, 0x708
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    goto :return_void
+
+    :replace_view
+    sget-object v0, LQ1/VolumeFlyout;->a:Landroid/view/View;
+    if-eqz v0, :clear_old_view
 
     :try_start_remove
     invoke-interface {p1, v0}, Landroid/view/ViewManager;->removeView(Landroid/view/View;)V
@@ -55,6 +85,7 @@
     move-exception v0
 
     :after_remove_catch
+    :clear_old_view
     const/4 v0, 0x0
     sput-object v0, LQ1/VolumeFlyout;->a:Landroid/view/View;
     sput-object v0, LQ1/VolumeFlyout;->e:Landroid/widget/SeekBar;
@@ -137,7 +168,7 @@
     invoke-static {p0, v0}, LR1/u0;->a(Landroid/content/Context;I)I
     move-result v8
 
-    const/16 v0, 0x38
+    const/16 v0, 0x40
     invoke-static {p0, v0}, LR1/u0;->a(Landroid/content/Context;I)I
     move-result v9
 
@@ -147,7 +178,7 @@
     invoke-static {v8, v9, p0, v10, v11}, LR1/u0;->e(IILandroid/content/Context;ZZ)Landroid/view/WindowManager$LayoutParams;
     move-result-object v8
 
-    const v0, 0x800035
+    const v0, 0x800055
     iput v0, v8, Landroid/view/WindowManager$LayoutParams;->gravity:I
 
     const/16 v0, 0x18
@@ -156,7 +187,7 @@
 
     iput v0, v8, Landroid/view/WindowManager$LayoutParams;->x:I
 
-    const/16 v0, 0x60
+    const/16 v0, 0x58
     invoke-static {p0, v0}, LR1/u0;->a(Landroid/content/Context;I)I
     move-result v0
 

@@ -4262,7 +4262,7 @@
 
     move-result-object v1
 
-    const-wide/16 v2, 0xf0
+    const-wide/16 v2, 0x96
 
     invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
