@@ -2364,7 +2364,7 @@
 
     if-eqz v2, :cond_1
 
-    const/16 v3, 0xe
+    const/16 v3, 0x190
 
     invoke-static {v2, v3}, LR1/u0;->a(Landroid/content/Context;I)I
 
@@ -2386,7 +2386,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
 
@@ -2727,7 +2727,8 @@
     const v1, 0x800005
 
     :goto_2
-    or-int/lit8 v1, v1, 0x50
+
+    const v1, 0x800055
 
     iput v1, v7, Landroid/view/WindowManager$LayoutParams;->gravity:I
 
@@ -4142,8 +4143,17 @@
 
     if-eqz v1, :cond_23
 
-    const/4 v2, 0x0
+    const/16 v2, 0x12c
 
+    invoke-static {v0, v2}, LR1/u0;->a(Landroid/content/Context;I)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setTranslationX(F)V
+
+    const/4 v2, 0x0
     invoke-virtual {v1, v2}, Landroid/view/View;->setAlpha(F)V
 
     iget-object v1, v0, Lcom/youki/dex/services/NotificationService;->i:Landroid/widget/LinearLayout;
@@ -4236,6 +4246,11 @@
 
     move-result-object v1
 
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;

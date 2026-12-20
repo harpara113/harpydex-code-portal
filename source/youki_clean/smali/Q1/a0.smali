@@ -62,6 +62,17 @@
 
     move-result-object v1
 
+    const/16 v4, 0x12c
+
+    invoke-static {v0, v4}, LR1/u0;->a(Landroid/content/Context;I)I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    invoke-virtual {v1, v4}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v1
     const v2, 0x3f6147ae    # 0.88f
 
     invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;

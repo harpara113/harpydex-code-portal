@@ -1815,7 +1815,7 @@
 
     if-eqz v0, :cond_27
 
-    const/16 v1, 0x12
+    const/16 v1, 0x190
 
     invoke-static {v0, v1}, LR1/u0;->a(Landroid/content/Context;I)I
 
@@ -1827,7 +1827,7 @@
 
     invoke-static {v1}, Lkotlin/jvm/internal/q;->b(Ljava/lang/Object;)V
 
-    invoke-virtual {v1, v0}, Landroid/view/View;->setTranslationY(F)V
+    invoke-virtual {v1, v0}, Landroid/view/View;->setTranslationX(F)V
 
     iget-object v0, v12, Lcom/youki/dex/services/NotificationService;->p:Landroid/view/View;
 
@@ -1855,7 +1855,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->translationY(F)Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->translationX(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
