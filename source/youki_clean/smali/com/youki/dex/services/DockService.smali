@@ -9672,6 +9672,31 @@
 
     if-ne v1, v8, :cond_4b
 
+    # Show the YoukiDEX volume flyout on hardware volume key release.
+    # The event is deliberately not consumed; Android volume handling continues.
+    invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
+    move-result v1
+
+    const/16 v2, 0x18
+
+    if-eq v1, v2, :youki_volume_key
+
+    const/16 v2, 0x19
+
+    if-ne v1, v2, :youki_volume_done
+
+    :youki_volume_key
+    iget-object v2, p0, Lcom/youki/dex/services/DockService;->F0:Landroid/content/Context;
+
+    if-eqz v2, :youki_volume_done
+
+    iget-object v3, p0, Lcom/youki/dex/services/DockService;->V:Landroid/view/WindowManager;
+
+    if-eqz v3, :youki_volume_done
+
+    invoke-static {v2, v3}, LQ1/VolumeFlyout;->show(Landroid/content/Context;Landroid/view/WindowManager;)V
+
+    :youki_volume_done
     invoke-virtual {p1}, Landroid/view/KeyEvent;->isAltPressed()Z
 
     move-result v1

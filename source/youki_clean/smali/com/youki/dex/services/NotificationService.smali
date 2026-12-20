@@ -3481,9 +3481,6 @@
 
     :cond_6
     :goto_2
-    iget-object v6, v3, Landroid/app/Notification;->contentView:Landroid/widget/RemoteViews;
-
-    if-nez v6, :cond_39
 
     invoke-virtual {v1}, Landroid/service/notification/StatusBarNotification;->getPackageName()Ljava/lang/String;
 
