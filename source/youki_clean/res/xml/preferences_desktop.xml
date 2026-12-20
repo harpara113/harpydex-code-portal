@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/desktop_grid_category">
+        <Preference android:title="@string/desktop_grid_size_title" android:key="desktop_grid_custom" android:summary="5 × 7" />
+    </PreferenceCategory>
+</PreferenceScreen>

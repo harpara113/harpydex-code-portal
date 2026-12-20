@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/pin_entry_pin" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@id/pin_entry_iv" android:background="@drawable/circle" android:padding="5.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_pin" />
+        <TextView android:textSize="16.0sp" android:textColor="#ffffffff" android:id="@id/pin_entry_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pin" android:layout_marginStart="6.0dp" android:layout_marginEnd="6.0dp" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/pin_entry_move" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp">
+        <ImageView android:id="@id/pin_entry_left" android:background="@drawable/circle" android:padding="5.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_arrow_back" />
+        <TextView android:textSize="16.0sp" android:textColor="#ffffffff" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/move" android:layout_marginStart="6.0dp" android:layout_marginEnd="6.0dp" />
+        <ImageView android:id="@id/pin_entry_right" android:background="@drawable/circle" android:padding="5.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_arrow_right" />
+    </LinearLayout>
+</LinearLayout>

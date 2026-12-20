@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:padding="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textAppearance="?textAppearanceHeadlineSmall" android:textColor="?colorOnSurface" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/onboarding_profile_title" />
+        <FrameLayout android:id="@id/onboarding_avatar_wrapper" android:background="@drawable/circle_surface_ring" android:focusable="true" android:clickable="true" android:layout_width="88.0dp" android:layout_height="88.0dp" android:layout_marginTop="28.0dp">
+            <com.google.android.material.imageview.ShapeableImageView android:layout_gravity="center" android:id="@id/onboarding_avatar_iv" android:visibility="gone" android:layout_width="80.0dp" android:layout_height="80.0dp" android:scaleType="centerCrop" app:shapeAppearance="?shapeAppearanceCornerFull" />
+            <ImageView android:layout_gravity="center" android:id="@id/onboarding_avatar_icon" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_user" app:tint="?colorOnPrimaryContainer" />
+        </FrameLayout>
+        <TextView android:textAppearance="?textAppearanceLabelSmall" android:textColor="?colorOnSurfaceVariant" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:text="@string/onboarding_avatar_gif_hint" />
+        <TextView android:textAppearance="?textAppearanceBodySmall" android:textColor="?colorOnSurfaceVariant" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:text="@string/onboarding_tap_to_choose_photo" />
+        <com.google.android.material.textfield.TextInputLayout android:id="@id/onboarding_name_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:hint="@string/onboarding_name_hint" style="?textInputOutlinedStyle">
+            <com.google.android.material.textfield.TextInputEditText android:id="@id/onboarding_name_et" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:inputType="textPersonName" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton android:id="@id/onboarding_pick_cover_btn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/onboarding_pick_cover" style="@style/Widget.Material3.Button.OutlinedButton" />
+    </LinearLayout>
+</ScrollView>

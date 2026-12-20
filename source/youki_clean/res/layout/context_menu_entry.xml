@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/pin_entry_pin" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:id="@id/menu_entry_iv" android:background="@drawable/circle" android:padding="5.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_pin" />
+        <TextView android:textSize="16.0sp" android:textColor="#ffffffff" android:id="@id/menu_entry_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6.0dp" android:layout_marginEnd="6.0dp" />
+    </LinearLayout>
+</LinearLayout>

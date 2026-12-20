@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:padding="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_width="72.0dp" android:layout_height="72.0dp" android:src="@drawable/ic_tune" android:contentDescription="@null" app:tint="?colorPrimary" />
+        <TextView android:textAppearance="?textAppearanceHeadlineSmall" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="@string/onboarding_renderer_title" />
+        <TextView android:textAppearance="?textAppearanceBodyMedium" android:textColor="?colorOnSurfaceVariant" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/onboarding_renderer_description" />
+        <TextView android:textAppearance="?textAppearanceLabelLarge" android:textColor="?colorPrimary" android:gravity="center" android:id="@id/onboarding_renderer_vulkan_info_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" />
+        <com.google.android.material.button.MaterialButtonToggleGroup android:id="@id/onboarding_renderer_toggle_group" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" app:selectionRequired="true" app:singleSelection="true">
+            <com.google.android.material.button.MaterialButton android:id="@id/onboarding_renderer_auto_btn" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/onboarding_renderer_auto" android:layout_weight="1.0" style="?materialButtonOutlinedStyle" />
+            <com.google.android.material.button.MaterialButton android:id="@id/onboarding_renderer_gles_btn" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/onboarding_renderer_gles" android:layout_weight="1.0" style="?materialButtonOutlinedStyle" />
+            <com.google.android.material.button.MaterialButton android:id="@id/onboarding_renderer_vulkan_btn" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/onboarding_renderer_vulkan" android:layout_weight="1.0" style="?materialButtonOutlinedStyle" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+        <TextView android:textAppearance="?textAppearanceBodySmall" android:textColor="?colorOnSurfaceVariant" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/onboarding_renderer_change_later_note" />
+    </LinearLayout>
+</ScrollView>

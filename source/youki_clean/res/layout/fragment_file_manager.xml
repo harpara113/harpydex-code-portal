@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.AppBarLayout android:id="@id/fm_app_bar" android:layout_width="match_parent" android:layout_height="wrap_content" app:elevation="0.0dp" app:liftOnScroll="true" app:liftOnScrollTargetViewId="@id/fm_recycler">
+        <com.google.android.material.search.SearchBar android:id="@id/fm_search_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginBottom="4.0dp" android:hint="@string/search_files_hint" android:layout_marginHorizontal="12.0dp" app:menu="@menu/fm_toolbar_menu" app:navigationIcon="@drawable/ic_search" />
+        <HorizontalScrollView android:id="@id/fm_breadcrumb_scroll" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="40.0dp" android:fadeScrollbars="true" android:paddingHorizontal="12.0dp" android:paddingVertical="4.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/fm_breadcrumb" android:layout_width="wrap_content" android:layout_height="match_parent" />
+        </HorizontalScrollView>
+    </com.google.android.material.appbar.AppBarLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12.0dp" android:paddingVertical="6.0dp">
+            <com.google.android.material.chip.ChipGroup android:id="@id/fm_storage_chips" android:layout_width="wrap_content" android:layout_height="wrap_content" app:selectionRequired="true" app:singleSelection="true" />
+        </HorizontalScrollView>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/fm_sort_bar" android:layout_width="match_parent" android:layout_height="36.0dp" android:paddingHorizontal="12.0dp">
+            <TextView android:textSize="12.0sp" android:textColor="?colorOnSurfaceVariant" android:id="@id/fm_item_count" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <com.google.android.material.button.MaterialButton android:textSize="11.0sp" android:id="@id/fm_sort_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/name" app:icon="@drawable/ic_sort" app:iconSize="14.0dp" style="@style/Widget.Material3.Button.TextButton.Icon" />
+            <com.google.android.material.button.MaterialButton android:id="@id/fm_view_toggle" android:padding="8.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:minWidth="0.0dp" android:minHeight="0.0dp" app:icon="@drawable/ic_view_list" app:iconGravity="textStart" app:iconPadding="0.0dp" app:iconSize="18.0dp" style="@style/Widget.Material3.Button.TextButton.Icon" />
+        </LinearLayout>
+        <View android:background="?colorOutlineVariant" android:layout_width="match_parent" android:layout_height="1.0dp" />
+        <HorizontalScrollView android:id="@id/fm_selection_bar" android:background="?colorSecondaryContainer" android:visibility="gone" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="52.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingHorizontal="8.0dp">
+                <com.google.android.material.button.MaterialButton android:id="@id/fm_sel_cancel" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="40.0dp" android:minWidth="0.0dp" app:icon="@drawable/ic_arrow_back" app:iconPadding="0.0dp" app:iconSize="18.0dp" style="@style/Widget.Material3.Button.TextButton.Icon" />
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?colorOnSecondaryContainer" android:id="@id/fm_selection_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/n_selected" android:layout_marginStart="4.0dp" android:layout_marginEnd="8.0dp" />
+                <View android:background="?colorOutlineVariant" android:layout_width="1.0dp" android:layout_height="24.0dp" android:layout_marginHorizontal="4.0dp" />
+                <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/fm_sel_copy" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="40.0dp" android:minWidth="0.0dp" android:text="@string/copy" app:icon="@drawable/ic_image" app:iconSize="16.0dp" style="@style/Widget.Material3.Button.TextButton.Icon" />
+                <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/fm_sel_move" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="40.0dp" android:minWidth="0.0dp" android:text="@string/move" app:icon="@drawable/ic_arrow_right" app:iconSize="16.0dp" style="@style/Widget.Material3.Button.TextButton.Icon" />
+                <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/fm_sel_share" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="40.0dp" android:minWidth="0.0dp" android:text="@string/share" app:icon="@drawable/ic_shortcuts" app:iconSize="16.0dp" style="@style/Widget.Material3.Button.TextButton.Icon" />
+                <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/fm_sel_compress" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="40.0dp" android:minWidth="0.0dp" android:text="ZIP" app:icon="@drawable/ic_zip" app:iconSize="16.0dp" style="@style/Widget.Material3.Button.TextButton.Icon" />
+                <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:id="@id/fm_sel_delete" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="40.0dp" android:minWidth="0.0dp" android:text="@string/delete" app:icon="@drawable/ic_uninstall" app:iconSize="16.0dp" app:iconTint="@android:color/holo_red_light" style="@style/Widget.Material3.Button.TextButton.Icon" />
+            </LinearLayout>
+        </HorizontalScrollView>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/fm_swipe_refresh" android:layout_width="match_parent" android:layout_height="match_parent">
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/fm_recycler" android:paddingBottom="80.0dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/fm_empty_state" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+                <TextView android:textSize="56.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="[ ]" />
+                <TextView android:textSize="16.0sp" android:textColor="?colorOnSurfaceVariant" android:id="@id/fm_empty_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/folder_empty" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton android:layout_gravity="end|bottom" android:id="@id/fm_fab" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="16.0dp" android:text="@string/new_folder" app:icon="@drawable/ic_create_new_folder" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

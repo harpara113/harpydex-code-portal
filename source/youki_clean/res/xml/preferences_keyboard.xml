@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/general">
+        <SwitchPreferenceCompat android:title="@string/enable_open_menu_title" android:key="enable_open_menu" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_lock_desktop_title" android:key="enable_lock_desktop" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_open_settings_title" android:key="enable_open_settings" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_toggle_pin_title" android:key="enable_toggle_pin" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_expand_notifications_title" android:key="enable_expand_notifications" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_f10_title" android:key="enable_f10" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/apps">
+        <SwitchPreferenceCompat android:title="@string/enable_open_music_title" android:key="enable_open_music" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_open_browser_title" android:key="enable_open_browser" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_open_assist_title" android:key="enable_open_assist" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_open_terminal_title" android:key="enable_open_terminal" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/enable_open_rec_title" android:key="enable_open_rec" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/enable_new_instance" android:key="enable_new_instance" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/navigation">
+        <SwitchPreferenceCompat android:title="@string/enable_menu_recents_title" android:key="enable_menu_recents" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/enable_ctrl_back_title" android:key="enable_ctrl_back" android:defaultValue="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

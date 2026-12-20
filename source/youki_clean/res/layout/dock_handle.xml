@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Button android:id="@id/dock_handle" android:background="@drawable/dock_handle_bg_start" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="match_parent" android:drawableStart="@drawable/ic_expand_right"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

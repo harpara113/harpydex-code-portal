@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="18.0dp" android:paddingTop="12.0dp" android:paddingRight="18.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.google.android.material.materialswitch.MaterialSwitch android:id="@id/pin_startup_switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pin_startup" />
+    <com.google.android.material.materialswitch.MaterialSwitch android:id="@id/pin_window_switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pin_windowed" />
+    <com.google.android.material.materialswitch.MaterialSwitch android:id="@id/unpin_fullscreen_switch" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/unpin_fullscreen" />
+</LinearLayout>

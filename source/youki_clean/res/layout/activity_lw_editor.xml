@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/ed_root" android:background="@android:color/black" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/ed_portrait_group" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:id="@id/ed_preview_container_portrait" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.youki.dex.livewallpaper.ui.editor.FreeGestureOverlay android:id="@id/ed_free_gesture_overlay_portrait" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView android:textSize="13.0sp" android:textColor="@android:color/white" android:layout_gravity="center" android:id="@id/ed_free_hint_portrait" android:background="#80000000" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lw_free_hint" android:paddingHorizontal="16.0dp" android:paddingVertical="8.0dp" />
+        <com.google.android.material.appbar.MaterialToolbar android:layout_gravity="top" android:id="@id/ed_toolbar_portrait" android:background="@drawable/bg_editor_toolbar_fade" android:layout_width="match_parent" android:layout_height="?actionBarSize" app:navigationIcon="@drawable/ic_arrow_back" app:navigationIconTint="@android:color/white" app:title="@string/lw_editor_title" app:titleTextColor="@android:color/white" />
+        <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/ed_sheet" android:background="@drawable/bg_editor_sheet" android:layout_width="match_parent" android:layout_height="match_parent">
+            <FrameLayout android:id="@id/ed_drag_handle" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="14.0dp">
+                <View android:layout_gravity="center" android:background="@drawable/shape_drag_handle" android:layout_width="36.0dp" android:layout_height="4.0dp" />
+            </FrameLayout>
+            <FrameLayout android:id="@id/ed_unified_fragment_portrait" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        </LinearLayout>
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton android:layout_gravity="end|top" android:id="@id/ed_fab_apply_portrait" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/lw_apply" android:layout_marginEnd="12.0dp" app:icon="@drawable/ic_check_circle" />
+    </FrameLayout>
+    <FrameLayout android:id="@id/ed_landscape_group" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/ed_land_video_grid" android:background="?colorSurface" android:padding="6.0dp" android:paddingBottom="12.0dp" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.42" />
+            <View android:background="?colorOutlineVariant" android:layout_width="1.0dp" android:layout_height="match_parent" />
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="0.58">
+                <com.youki.dex.livewallpaper.ui.editor.AspectRatioFrameLayout android:id="@id/ed_preview_container" android:background="@android:color/black" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:id="@id/ed_preview_container_landscape" android:layout_width="match_parent" android:layout_height="match_parent" />
+                    <com.youki.dex.livewallpaper.ui.editor.FreeGestureOverlay android:id="@id/ed_free_gesture_overlay_landscape" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+                    <TextView android:textSize="13.0sp" android:textColor="@android:color/white" android:layout_gravity="center" android:id="@id/ed_free_hint_landscape" android:background="#80000000" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lw_free_hint" android:paddingHorizontal="16.0dp" android:paddingVertical="8.0dp" />
+                </com.youki.dex.livewallpaper.ui.editor.AspectRatioFrameLayout>
+                <FrameLayout android:id="@id/ed_unified_fragment_landscape" android:background="?android:colorBackground" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.google.android.material.appbar.MaterialToolbar android:id="@id/ed_toolbar_landscape" android:background="@drawable/bg_editor_toolbar_fade" android:layout_width="match_parent" android:layout_height="?actionBarSize" android:elevation="4.0dp" app:navigationIcon="@drawable/ic_arrow_back" app:navigationIconTint="@android:color/white" app:title="@string/lw_editor_title" app:titleTextColor="@android:color/white" />
+        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton android:layout_gravity="end|bottom" android:id="@id/ed_fab_apply_landscape" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="16.0dp" android:text="@string/lw_apply" app:icon="@drawable/ic_check_circle" />
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

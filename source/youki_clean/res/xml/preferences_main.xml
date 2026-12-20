@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_movie" android:title="@string/lw_section_title" android:key="lw_open_gallery" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_appearance" android:title="@string/appearance" app:fragment="com.youki.dex.fragments.AppearancePreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_apps_menu" android:title="@string/app_menu" app:fragment="com.youki.dex.fragments.AppMenuPreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_dock" android:title="@string/dock" android:fragment="com.youki.dex.fragments.DockPreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_desktop" android:title="@string/desktop" android:fragment="com.youki.dex.fragments.DesktopPreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_star" android:title="@string/default_apps" android:fragment="com.youki.dex.fragments.DefaultAppsPreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_keyboard" android:title="@string/keyboard" android:fragment="com.youki.dex.fragments.KeyboardPreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_corners" android:title="@string/hot_corners" android:fragment="com.youki.dex.fragments.HotCornersPreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_notifications" android:title="@string/notifications" android:fragment="com.youki.dex.fragments.NotificationPreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_sounds" android:title="@string/sounds" android:fragment="com.youki.dex.fragments.SoundsPreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_user" android:title="@string/multi_user" app:fragment="com.youki.dex.fragments.MultiUserFragment" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_plugin" android:title="@string/plugins" app:fragment="com.youki.dex.fragments.PluginsFragment" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_search" android:title="@string/workshop_title" app:fragment="com.youki.dex.fragments.WorkshopFragment" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_folder" android:title="@string/file_manager" android:key="open_file_manager" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_advanced" android:title="@string/advanced" android:fragment="com.youki.dex.fragments.AdvancedPreferences" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_beta" android:title="@string/beta" android:key="beta_preview" android:fragment="com.youki.dex.fragments.BetaPreferences" app:isPreferenceVisible="false" />
+    <com.youki.dex.preferences.PreferenceHeader android:icon="@drawable/ic_info" android:title="@string/help_and_about" android:fragment="com.youki.dex.fragments.HelpAboutPreferences" />
+</PreferenceScreen>

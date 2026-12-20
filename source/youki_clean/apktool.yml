@@ -1,0 +1,22 @@
+version: 3.0.3-dirty
+apkFileName: backup_first_install.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 35
+versionInfo:
+  versionCode: 3000
+  versionName: 3.0
+resourcesInfo:
+  packageId: 127
+doNotCompress:
+- arsc
+- gif
+- jpg
+- mp4
+- png
+- so
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm

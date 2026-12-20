@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/widget_card_root" android:background="@drawable/round_rect" android:padding="10.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="6.0dp" android:foreground="?android:selectableItemBackground"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/widget_preview_iv" android:layout_width="match_parent" android:layout_height="0.0dp" android:scaleType="fitCenter" android:adjustViewBounds="true" android:contentDescription="@null" />
+    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?android:textColorPrimary" android:ellipsize="end" android:id="@id/widget_label_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:maxLines="1" />
+    <TextView android:textSize="11.0sp" android:textColor="?android:textColorSecondary" android:ellipsize="end" android:id="@id/widget_app_tv" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+</LinearLayout>

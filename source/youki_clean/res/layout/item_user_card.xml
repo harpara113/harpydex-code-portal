@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:layout_marginBottom="6.0dp" android:layout_marginStart="12.0dp" android:layout_marginEnd="12.0dp" app:cardBackgroundColor="?colorSurface" app:cardCornerRadius="16.0dp" app:cardElevation="2.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="16.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="12.0dp">
+            <FrameLayout android:id="@id/user_avatar_wrapper" android:background="@drawable/circle_primary_container" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginEnd="14.0dp">
+                <com.google.android.material.imageview.ShapeableImageView android:id="@id/user_avatar_iv" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:scaleType="centerCrop" app:shapeAppearance="?shapeAppearanceCornerFull" />
+                <ImageView android:layout_gravity="center" android:id="@id/user_avatar_icon" android:layout_width="28.0dp" android:layout_height="28.0dp" android:src="@drawable/ic_user" android:tint="?colorOnPrimaryContainer" />
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurface" android:ellipsize="end" android:id="@id/user_name_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="User" android:maxLines="1" />
+                <TextView android:textSize="11.0sp" android:textColor="?colorOnSurfaceVariant" android:id="@id/user_id_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ID 0" />
+                <LinearLayout android:orientation="horizontal" android:id="@id/user_badges_row" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp">
+                    <TextView android:textSize="9.0sp" android:textStyle="bold" android:textColor="?colorOnTertiaryContainer" android:id="@id/user_current_badge" android:background="@drawable/badge_pill_tertiary" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/you" android:paddingHorizontal="8.0dp" android:paddingVertical="2.0dp" />
+                    <TextView android:textSize="9.0sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/user_running_badge" android:background="@drawable/badge_pill_running" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/active" android:layout_marginStart="6.0dp" android:paddingHorizontal="8.0dp" android:paddingVertical="2.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <View android:background="?colorOutlineVariant" android:layout_width="match_parent" android:layout_height="1.0dp" android:alpha="0.6" android:layout_marginStart="78.0dp" />
+        <LinearLayout android:gravity="end|center" android:orientation="horizontal" android:paddingTop="4.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="8.0dp" android:paddingEnd="8.0dp">
+            <com.google.android.material.button.MaterialButton android:id="@id/user_delete_btn" android:layout_width="40.0dp" android:layout_height="40.0dp" app:icon="@drawable/ic_uninstall" app:iconSize="18.0dp" app:iconTint="?colorError" style="@style/Widget.Material3.Button.IconButton" />
+            <com.google.android.material.button.MaterialButton android:textSize="13.0sp" android:textColor="?colorOnPrimaryContainer" android:id="@id/user_switch_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/switch_action" android:insetTop="0.0dp" android:insetBottom="0.0dp" app:backgroundTint="?colorPrimaryContainer" app:cornerRadius="50.0dp" app:icon="@drawable/ic_granted" app:iconGravity="start" app:iconPadding="4.0dp" app:iconSize="16.0dp" app:iconTint="?colorOnPrimaryContainer" style="@style/Widget.Material3.Button.TonalButton" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

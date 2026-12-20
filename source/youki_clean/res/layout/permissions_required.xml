@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="4.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="6.0dp">
+        <Button android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_overlay" style="?materialIconButtonFilledTonalStyle" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/display_over_other_apps" />
+            <TextView android:textAppearance="?textAppearanceBodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/display_over_other_apps_desc" android:maxLines="2" android:alpha="0.7" />
+        </LinearLayout>
+        <Button android:id="@id/btn_grant_overlay" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_alert" app:iconTint="?colorError" style="?materialIconButtonStyle" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="6.0dp">
+        <Button android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_accessibility" style="?materialIconButtonFilledTonalStyle" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/accessibility_service" />
+            <TextView android:textAppearance="?textAppearanceBodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/accessibility_service_desc" android:maxLines="2" android:alpha="0.7" />
+        </LinearLayout>
+        <Button android:id="@id/btn_manage_service" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_alert" app:iconTint="?colorError" style="?materialIconButtonStyle" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="6.0dp">
+        <Button android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_notifications" style="?materialIconButtonFilledTonalStyle" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/notification_access" />
+            <TextView android:textAppearance="?textAppearanceBodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/notification_access_desc" android:maxLines="2" android:alpha="0.7" />
+        </LinearLayout>
+        <Button android:id="@id/btn_grant_notifications" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_alert" app:iconTint="?colorError" style="?materialIconButtonStyle" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="6.0dp">
+        <Button android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_home" style="?materialIconButtonFilledTonalStyle" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_launcher" />
+            <TextView android:textAppearance="?textAppearanceBodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_launcher_desc" android:maxLines="2" android:alpha="0.7" />
+        </LinearLayout>
+        <Button android:id="@id/btn_set_default_launcher" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_alert" app:iconTint="?colorError" style="?materialIconButtonStyle" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="6.0dp">
+        <Button android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_usage_stats" style="?materialIconButtonFilledTonalStyle" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/recent_apps" />
+            <TextView android:textAppearance="?textAppearanceBodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/recent_apps_desc" android:maxLines="2" android:alpha="0.7" />
+        </LinearLayout>
+        <Button android:id="@id/btn_manage_recent_apps" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_alert" app:iconTint="?colorError" style="?materialIconButtonStyle" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="6.0dp">
+        <Button android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_folder" style="?materialIconButtonFilledTonalStyle" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/manage_external_storage" />
+            <TextView android:textAppearance="?textAppearanceBodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/manage_external_storage_desc" android:maxLines="2" android:alpha="0.7" />
+        </LinearLayout>
+        <Button android:id="@id/btn_manage_external_storage" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_alert" app:iconTint="?colorError" style="?materialIconButtonStyle" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="6.0dp">
+        <Button android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_notifications" style="?materialIconButtonFilledTonalStyle" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/post_notifications" />
+            <TextView android:textAppearance="?textAppearanceBodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/post_notifications_desc" android:maxLines="2" android:alpha="0.7" />
+        </LinearLayout>
+        <Button android:id="@id/btn_post_notifications" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_alert" app:iconTint="?colorError" style="?materialIconButtonStyle" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="6.0dp">
+        <Button android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_bluetooth" style="?materialIconButtonFilledTonalStyle" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bluetooth_permission" />
+            <TextView android:textAppearance="?textAppearanceBodySmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bluetooth_permission_desc" android:maxLines="2" android:alpha="0.7" />
+        </LinearLayout>
+        <Button android:id="@id/btn_bluetooth" android:layout_width="wrap_content" android:layout_height="wrap_content" app:icon="@drawable/ic_alert" app:iconTint="?colorError" style="?materialIconButtonStyle" />
+    </LinearLayout>
+</LinearLayout>

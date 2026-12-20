@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:icon="@mipmap/ic_youki" android:enabled="true" android:shortcutId="open_desktop" android:shortcutShortLabel="@string/app_name" android:shortcutLongLabel="@string/app_name">
+        <intent android:targetPackage="com.youki.dex" android:action="android.intent.action.MAIN" android:targetClass="com.youki.dex.activities.ShortcutLauncherActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

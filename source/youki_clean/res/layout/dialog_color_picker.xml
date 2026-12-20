@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.button.MaterialButtonToggleGroup android:id="@id/colors_btn_toggle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18.0dp" app:checkedButton="@id/custom_button" app:selectionRequired="true" app:singleSelection="true">
+        <Button android:id="@id/custom_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/custom" style="?materialButtonOutlinedStyle" />
+        <Button android:id="@id/presets_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/presets" style="?materialButtonOutlinedStyle" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+    <ViewSwitcher android:id="@id/colors_view_switcher" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="18.0dp" android:layout_marginTop="12.0dp" android:layout_marginRight="18.0dp">
+        <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+            <include layout="@layout/color_picker" />
+        </ScrollView>
+        <LinearLayout android:orientation="vertical" android:id="@id/presets_color_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <GridView android:id="@id/presets_gv" android:layout_width="match_parent" android:layout_height="300.0dp" android:stretchMode="columnWidth" android:numColumns="5" />
+        </LinearLayout>
+    </ViewSwitcher>
+</LinearLayout>

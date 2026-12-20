@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:padding="32.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_width="64.0dp" android:layout_height="64.0dp" android:src="@drawable/ic_shield" android:contentDescription="@null" app:tint="?colorPrimary"
+      xmlns:app="http://schemas.android.com/apk/res-auto" />
+    <TextView android:textAppearance="?textAppearanceHeadlineSmall" android:textColor="?colorOnSurface" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="@string/onboarding_permissions_title" />
+    <TextView android:textAppearance="?textAppearanceBodyMedium" android:textColor="?colorOnSurfaceVariant" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/onboarding_permissions_body" />
+    <com.google.android.material.button.MaterialButton android:id="@id/onboarding_grant_shizuku_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/grant" />
+    <TextView android:textAppearance="?textAppearanceBodySmall" android:textColor="?colorError" android:gravity="center" android:id="@id/onboarding_skip_warning_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/onboarding_skip_warning" />
+    <com.google.android.material.button.MaterialButton android:id="@id/onboarding_skip_shizuku_btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/skip" style="@style/Widget.Material3.Button.TextButton" />
+</LinearLayout>

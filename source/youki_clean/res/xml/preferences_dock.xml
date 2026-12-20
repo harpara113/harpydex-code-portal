@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/navigation">
+        <SwitchPreferenceCompat android:title="@string/enable_apps_btn" android:key="enable_nav_apps" android:summary="@string/enable_apps_btn_summary" android:defaultValue="true" />
+        <com.youki.dex.preferences.NavActionChooserPreference android:title="@string/enable_nav_back_title" android:key="enable_nav_back" android:defaultValue="true" />
+        <com.youki.dex.preferences.NavActionChooserPreference android:title="@string/enable_nav_home_title" android:key="enable_nav_home" android:defaultValue="true" />
+        <com.youki.dex.preferences.NavActionChooserPreference android:title="@string/enable_nav_recents_title" android:key="enable_nav_recents" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_nav_assist_title" android:key="enable_nav_assist" android:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/quick_settings">
+        <SwitchPreferenceCompat android:title="@string/enable_notif_btn" android:key="enable_qs_notif" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/enable_qs_bluetooth_title" android:key="enable_qs_bluetooth" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/enable_qs_battery_title" android:key="enable_qs_battery" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/display_battery_level" android:key="show_battery_level" android:dependency="enable_qs_battery" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/enable_qs_wifi_title" android:key="enable_qs_wifi" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_qs_vol_title" android:key="enable_qs_vol" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/enable_qs_date_title" android:key="enable_qs_date" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/wallpaper_button" android:key="enable_qs_wallpaper" android:summary="@string/wallpaper_button_summary" android:defaultValue="false" />
+        <com.youki.dex.preferences.AppChooserPreference android:title="@string/wallpaper_app" android:key="app_wallpaper" android:summary="@string/wallpaper_app_summary" android:dependency="enable_qs_wallpaper" android:defaultValue="" />
+        <SwitchPreferenceCompat android:title="@string/enable_qs_pin_title" android:key="enable_qs_pin" android:summary="@string/enable_qs_pin_summary" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/behaviour">
+        <ListPreference android:entries="@array/activation_methods" android:title="@string/activation_method" android:key="activation_method" android:summary="@string/activation_method_summary" android:defaultValue="swipe" android:entryValues="@array/activation_method_values" />
+        <com.youki.dex.preferences.SliderPreference android:title="@string/handle_opacity" android:key="handle_opacity" android:defaultValue="0.5" android:inputType="number" />
+        <ListPreference android:entries="@array/handle_positions" android:title="@string/handle_position" android:key="handle_position" android:defaultValue="start" android:entryValues="@array/handle_positions_values" />
+        <com.youki.dex.preferences.SliderPreference android:title="@string/dock_activation_area_title" android:key="dock_activation_area" android:summary="@string/dock_activation_area_summary" android:defaultValue="10" />
+        <Preference android:title="@string/auto_pin_title" android:key="auto_pin" android:summary="@string/auto_pin_summary" />
+        <EditTextPreference android:hint="10" android:title="@string/max_running_apps_portrait" android:key="max_running_apps" android:summary="@string/running_apps_number_title" android:defaultValue="10" />
+        <EditTextPreference android:hint="10" android:title="@string/max_running_apps_landscape" android:key="max_running_apps_landscape" android:summary="@string/running_apps_number_title" android:defaultValue="10" />
+        <SwitchPreferenceCompat android:title="@string/center_running_apps_title" android:key="center_running_apps" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/behaviour">
+        <SwitchPreferenceCompat android:title="@string/win11_style_center_button" android:key="center_apps_btn" android:summary="@string/win11_style_center_button_summary" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/show_running_app_dots" android:key="show_running_indicators" android:summary="@string/show_running_app_dots_summary" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/shizuku_active_app_detection_title" android:key="shizuku_active_app_detection" android:summary="@string/shizuku_active_app_detection_summary" android:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/quick_settings_panel">
+        <SwitchPreferenceCompat android:title="@string/always_floating_title" android:key="always_floating" android:summary="@string/always_floating_summary" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/resource_monitor_title" android:key="show_resource_monitor" android:summary="@string/resource_monitor_summary" android:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/appearance">
+        <com.youki.dex.preferences.SliderPreference android:title="@string/dock_height" android:key="dock_height" android:defaultValue="48" />
+        <SwitchPreferenceCompat android:title="@string/show_search_bar_title" android:key="show_search_bar" android:summary="@string/show_search_bar_summary" android:defaultValue="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

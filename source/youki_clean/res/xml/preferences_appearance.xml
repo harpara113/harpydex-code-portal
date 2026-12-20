@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/look_and_feel">
+        <Preference android:title="@string/plugin_font" android:key="custom_font" android:summary="@string/plugin_font_none" />
+        <ListPreference android:entries="@array/bubble_modes" android:title="@string/bubble_mode_title" android:key="bubble_mode" android:summary="@string/bubble_mode_summary" android:defaultValue="material_u" android:entryValues="@array/bubble_mode_values" />
+        <Preference android:title="@string/bubble_color_title" android:key="bubble_color_picker" android:summary="@string/bubble_color_summary" />
+        <Preference android:title="@string/bubble_opacity_title" android:key="bubble_opacity_picker" android:summary="@string/bubble_opacity_summary" />
+        <ListPreference android:entries="@array/themes" android:title="@string/theme_title" android:key="theme" android:defaultValue="material_u" android:entryValues="@array/theme_values" />
+        <Preference android:title="@string/theme_main_color_title" android:key="theme_main_color" android:summary="@string/theme_main_color_summary" />
+        <SwitchPreferenceCompat android:title="@string/override_dock_background_opacity" android:key="override_dock_background_alpha" android:defaultValue="false" />
+        <com.youki.dex.preferences.SliderPreference android:title="@string/dock_background_opacity" android:key="dock_background_alpha" android:dependency="override_dock_background_alpha" android:defaultValue="255" />
+        <Preference android:title="@string/dock_layout" android:key="dock_layout" />
+        <ListPreference android:entries="@array/icon_shapes" android:title="@string/icon_shape_title" android:key="icon_shape" android:defaultValue="circle" android:entryValues="@array/icon_shapes_values" />
+        <SwitchPreferenceCompat android:title="@string/round_dock" android:key="round_dock" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/single_line_labels" android:key="single_line_labels" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/tint_indicators_title" android:key="tint_indicators" android:defaultValue="false" />
+        <com.youki.dex.preferences.SliderPreference android:title="@string/icon_scale_title" android:key="icon_scale_percent" android:summary="@string/icon_scale_summary" />
+        <com.youki.dex.preferences.SliderPreference android:title="@string/label_font_scale_title" android:key="label_font_scale_percent" android:summary="@string/label_font_scale_summary" />
+        <com.youki.dex.preferences.SliderPreference android:title="@string/app_font_scale_title" android:key="app_font_scale_percent" android:summary="@string/app_font_scale_summary" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/custom_badge_category">
+        <SwitchPreferenceCompat android:title="@string/custom_badge_enabled_title" android:key="custom_badge_enabled" android:summary="@string/custom_badge_enabled_summary" android:defaultValue="false" />
+        <Preference android:title="@string/custom_badge_text_title" android:key="custom_badge_text" android:summary="@string/custom_badge_text_summary" android:dependency="custom_badge_enabled" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/behaviour">
+        <SwitchPreferenceCompat android:title="@string/lock_landscape_title" android:key="lock_landscape" android:summary="@string/lock_landscape_summary" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/desktop">
+        <Preference android:title="@string/desktop_res_value_title" android:key="desktop_res_value" android:summary="@string/desktop_res_value_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>

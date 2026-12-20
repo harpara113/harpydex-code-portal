@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set android:interpolator="@android:interpolator/accelerate_cubic"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <alpha android:duration="260" android:fromAlpha="1.0" android:toAlpha="0.0" />
+    <translate android:duration="260" android:fromYDelta="0.0%" android:toYDelta="2.9999971%" />
+</set>

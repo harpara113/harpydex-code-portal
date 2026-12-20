@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreferenceCompat android:title="@string/charging_sound_enabled" android:key="charging_sounds_enabled" android:summary="@string/charging_sound_enabled_summary" android:defaultValue="true" />
+    <PreferenceCategory android:title="@string/system_sounds">
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_lock" android:key="sys_lock_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_unlock" android:key="sys_unlock_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_low_battery" android:key="sys_low_battery_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_wireless_charge" android:key="sys_wireless_charging_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_car_dock" android:key="sys_car_dock_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_car_undock" android:key="sys_car_undock_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_desk_dock" android:key="sys_desk_dock_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_desk_undock" android:key="sys_desk_undock_sound" android:summary="@string/tap_to_set" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/youki_sounds">
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_startup" android:key="startup_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_usb" android:key="usb_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_charge" android:key="charge_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_charge_complete" android:key="charge_complete_sound" android:summary="@string/tap_to_set" />
+        <com.youki.dex.preferences.SoundFilePreference android:title="@string/sound_notification" android:key="notification_sound" android:summary="@string/tap_to_set" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HarpyDEX Code Portal</title>
+<style>
+:root{color-scheme:dark;--bg:#101318;--panel:#181e26;--line:#2a3440;--text:#e6edf3;--muted:#91a0b2;--accent:#80b7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:19px;margin:0 0 5px}#status{color:var(--muted);font-size:12px}
+main{display:grid;grid-template-columns:minmax(240px,340px) 1fr;height:calc(100vh - 78px)}
+aside{border-right:1px solid var(--line);overflow:auto;padding:14px}
+section{min-width:0;overflow:auto;padding:16px}
+input{width:100%;padding:11px;background:#0e1218;border:1px solid var(--line);border-radius:8px;color:var(--text);margin-bottom:12px}
+.item{display:block;width:100%;text-align:left;padding:8px;border:0;border-radius:6px;background:transparent;color:var(--text);overflow-wrap:anywhere}
+.item:hover,.item.active{background:#263344}.kind{color:var(--muted);font-size:11px;margin-left:5px}
+#path{color:var(--accent);overflow-wrap:anywhere;margin-bottom:12px}
+pre{margin:0;white-space:pre;overflow:auto;font:12px/1.6 ui-monospace,monospace}
+#source{background:#0c1016;border:1px solid var(--line);border-radius:8px;padding:14px;min-height:70vh}
+#empty{color:var(--muted);padding:30px 0}
+@media(max-width:700px){main{grid-template-columns:1fr;height:auto}aside{border-right:0;border-bottom:1px solid var(--line);max-height:38vh}section{min-height:60vh}}
+</style>
+</head>
+<body>
+<header>
+<h1>HarpyDEX Code Portal</h1>
+<div id="status">Loading source index…</div>
+</header>
+<main>
+<aside>
+<input id="search" placeholder="Search files, classes, or methods…">
+<div id="results"></div>
+</aside>
+<section>
+<div id="path"></div>
+<div id="empty">Choose a source file to inspect it.</div>
+<pre id="source"></pre>
+</section>
+</main>
+<script>
+const results=document.getElementById("results");
+const search=document.getElementById("search");
+const status=document.getElementById("status");
+const source=document.getElementById("source");
+const pathLabel=document.getElementById("path");
+const empty=document.getElementById("empty");
+let files=[],symbols=[],active="";
+
+async function load(){
+ const [f,s,m]=await Promise.all([
+  fetch("data/files.json").then(r=>r.json()),
+  fetch("data/symbols.json").then(r=>r.json()),
+  fetch("data/manifest.json").then(r=>r.json())
+ ]);
+ files=f;symbols=s;
+ status.textContent=`${m.project} · ${m.file_count} files · ${m.symbol_count} indexed Smali symbols · Updated ${m.generated_utc}`;
+ render();
+}
+function render(){
+ const q=search.value.trim().toLowerCase();
+ results.replaceChildren();
+ let entries=[];
+ if(!q){entries=files.map(f=>({label:f.path,path:f.path,kind:"file"})).slice(0,500)}
+ else{
+  const fileMatches=files.filter(f=>f.path.toLowerCase().includes(q))
+   .map(f=>({label:f.path,path:f.path,kind:"file"}));
+  const symbolMatches=symbols.filter(s=>s.name.toLowerCase().includes(q))
+   .slice(0,250).map(s=>({label:s.name,path:s.path,line:s.line,kind:s.kind}));
+  entries=[...symbolMatches,...fileMatches].slice(0,300);
+ }
+ for(const entry of entries){
+  const button=document.createElement("button");
+  button.className="item"+(entry.path===active?" active":"");
+  button.textContent=entry.label;
+  const tag=document.createElement("span");
+  tag.className="kind";
+  tag.textContent=entry.kind+(entry.line?` · L${entry.line}`:"");
+  button.append(tag);
+  button.onclick=()=>openFile(entry.path,entry.line||1);
+  results.append(button);
+ }
+ if(!entries.length)results.textContent="No matches.";
+}
+async function openFile(path,line){
+ active=path;pathLabel.textContent=path;empty.hidden=true;source.textContent="Loading…";
+ try{
+  const response=await fetch("source/"+path.split("/").map(encodeURIComponent).join("/"));
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const content=await response.text();
+  source.textContent=content.split("\n").map((v,i)=>String(i+1).padStart(5)+"  "+v).join("\n");
+  if(line>1){
+   const target=source.textContent.split("\n");
+   const top=Math.max(0,line-5);
+   source.textContent=target.join("\n");
+   requestAnimationFrame(()=>{source.scrollTop=(line-1)*19.2});
+  }else source.scrollTop=0;
+  render();
+ }catch(e){source.textContent="Could not load this file: "+e.message}
+}
+search.addEventListener("input",render);
+load().catch(e=>{status.textContent="Could not load portal index: "+e.message});
+</script>
+</body>
+</html>

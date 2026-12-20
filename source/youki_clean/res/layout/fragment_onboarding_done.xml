@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:padding="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_width="72.0dp" android:layout_height="72.0dp" android:src="@drawable/ic_granted" android:contentDescription="@null" app:tint="?colorPrimary" />
+        <TextView android:textAppearance="?textAppearanceHeadlineSmall" android:textColor="?colorOnSurface" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="@string/onboarding_done_title" />
+        <TextView android:textAppearance="?textAppearanceBodyMedium" android:textColor="?colorOnSurfaceVariant" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/onboarding_done_body" />
+        <TextView android:textAppearance="?textAppearanceTitleSmall" android:textColor="?colorOnSurfaceVariant" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36.0dp" android:text="@string/onboarding_support_title" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" app:cardCornerRadius="16.0dp" app:cardElevation="1.0dp">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/row_onboarding_github" android:background="?selectableItemBackground" android:padding="16.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:layout_width="28.0dp" android:layout_height="28.0dp" android:src="@drawable/ic_github" android:contentDescription="@null" />
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurfaceVariant" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/onboarding_support_star_github" android:layout_weight="1.0" android:layout_marginStart="16.0dp" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/row_onboarding_discord" android:background="?selectableItemBackground" android:padding="16.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:layout_width="28.0dp" android:layout_height="28.0dp" android:src="@drawable/ic_discord" android:contentDescription="@null" />
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurfaceVariant" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/onboarding_support_join_discord" android:layout_weight="1.0" android:layout_marginStart="16.0dp" />
+                </LinearLayout>
+                <View android:background="?colorOutlineVariant" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/row_onboarding_report_issue" android:background="?selectableItemBackground" android:padding="16.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:layout_width="28.0dp" android:layout_height="28.0dp" android:src="@drawable/ic_bug_report" android:contentDescription="@null" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="16.0dp">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnSurfaceVariant" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/onboarding_support_report_issue" />
+                        <TextView android:textSize="13.0sp" android:textColor="?colorOnSurfaceVariant" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/onboarding_support_report_issue_summary" android:alpha="0.7" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:textSize="12.0sp" android:textColor="?colorOnSurfaceVariant" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/discord_is_faster_notice" android:alpha="0.6" />
+    </LinearLayout>
+</ScrollView>

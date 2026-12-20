@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/menu">
+        <com.youki.dex.preferences.FileChooserPreference android:title="@string/menu_icon_uri_title" android:key="menu_icon_uri" android:defaultValue="default" />
+        <SwitchPreferenceCompat android:title="@string/app_menu_fullscreen_title" android:key="app_menu_fullscreen" android:defaultValue="false" />
+        <EditTextPreference android:hint="540" android:title="@string/app_menu_height_title" android:key="app_menu_height" android:defaultValue="540" />
+        <EditTextPreference android:hint="650" android:title="@string/app_menu_width_title" android:key="app_menu_width" android:defaultValue="650" />
+        <SwitchPreferenceCompat android:title="@string/center_app_menu" android:key="center_app_menu" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/hide_app_menu_search" android:key="hide_app_menu_search" android:defaultValue="false" />
+        <EditTextPreference android:hint="5" android:title="@string/num_columns_title" android:key="num_columns" android:defaultValue="5" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/app_launch">
+        <ListPreference android:entries="@array/launch_modes" android:title="@string/launch_mode_title" android:key="launch_mode" android:defaultValue="standard" android:entryValues="@array/launch_mode_values" />
+        <SwitchPreferenceCompat android:title="@string/remember_launch_mode_title" android:key="remember_launch_mode" android:summary="@string/remember_launch_mode_summary" android:defaultValue="true" />
+        <SwitchPreferenceCompat android:title="@string/launch_games_fullscreen_title" android:key="launch_games_fullscreen" android:summary="@string/launch_games_fullscreen_summary" android:defaultValue="false" />
+        <SwitchPreferenceCompat android:title="@string/launch_new_instance_secondary_title" android:key="launch_new_instance_secondary" android:summary="@string/launch_new_instance_secondary_summary" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/user_info" android:key="user_info_category">
+        <EditTextPreference android:title="@string/user_name" android:key="app_display_name" android:defaultValue="" />
+        <com.youki.dex.preferences.FileChooserPreference android:title="@string/user_avatar" android:key="user_icon_uri" android:defaultValue="default" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/app_hiding_category">
+        <SwitchPreferenceCompat android:title="@string/allow_app_hiding" android:key="enable_app_hiding_grid" />
+        <com.youki.dex.preferences.AppChooserMultiplePreference android:title="@string/hidden_apps" android:key="hidden_apps_grid" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference android:icon="@drawable/ic_info" android:title="@string/hot_corners_help" />
+    <com.youki.dex.preferences.NavActionChooserPreference android:title="@string/enable_corner_top_right_title" android:key="enable_corner_top_right" android:defaultValue="false" />
+    <com.youki.dex.preferences.NavActionChooserPreference android:title="@string/enable_corner_bottom_right_title" android:key="enable_corner_bottom_right" android:defaultValue="false" />
+    <EditTextPreference android:hint="300" android:title="@string/hot_corners_delay_title" android:key="hot_corners_delay" android:defaultValue="300" />
+</PreferenceScreen>

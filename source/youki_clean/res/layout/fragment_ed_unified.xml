@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:id="@id/ed_unified_scroll" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingTop="8.0dp" android:paddingBottom="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20.0dp">
+        <TextView android:layout_marginBottom="2.0dp" android:text="@string/lw_section_general" style="@style/SliderSectionHeader" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/u_row_alignment" android:background="?selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="14.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/lw_alignment" android:layout_weight="1.0" />
+            <TextView android:textAppearance="?textAppearanceBodyMedium" android:textColor="?colorOnSurfaceVariant" android:id="@id/u_alignment_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="4.0dp" />
+            <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_arrow_right" app:tint="?colorOnSurfaceVariant" />
+        </LinearLayout>
+        <View android:background="?colorOutlineVariant" android:layout_width="match_parent" android:layout_height="1.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="14.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/lw_bg_color" android:layout_weight="1.0" />
+            <View android:id="@id/u_bg_color_swatch" android:background="@drawable/swatch_color_black" android:focusable="true" android:clickable="true" android:layout_width="28.0dp" android:layout_height="28.0dp" android:foreground="?selectableItemBackgroundBorderless" />
+        </LinearLayout>
+        <View android:background="?colorOutlineVariant" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginBottom="4.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/lw_cc_enable" android:layout_weight="1.0" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@id/u_switch_color_tuning" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <TextView android:text="@string/lw_brightness" style="@style/SliderLabel" />
+        <com.google.android.material.slider.Slider android:value="1.0" android:id="@id/u_slider_brightness" android:valueFrom="0.0" android:valueTo="2.0" style="@style/StdSlider" />
+        <TextView android:text="@string/lw_contrast" style="@style/SliderLabel" />
+        <com.google.android.material.slider.Slider android:value="1.0" android:id="@id/u_slider_contrast" android:valueFrom="0.0" android:valueTo="2.0" style="@style/StdSlider" />
+        <TextView android:text="@string/lw_saturation" style="@style/SliderLabel" />
+        <com.google.android.material.slider.Slider android:value="1.0" android:id="@id/u_slider_saturation" android:valueFrom="0.0" android:valueTo="2.0" style="@style/StdSlider" />
+        <View android:background="?colorOutlineVariant" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="8.0dp" android:layout_marginBottom="4.0dp" />
+        <TextView android:layout_marginTop="8.0dp" android:layout_marginBottom="2.0dp" android:text="@string/lw_performance_section" style="@style/SliderSectionHeader" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/lw_fps_limit" android:layout_weight="1.0" />
+            <TextView android:textAppearance="?textAppearanceLabelLarge" android:textColor="?colorPrimary" android:id="@id/u_fps_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="60 FPS" />
+        </LinearLayout>
+        <com.google.android.material.slider.Slider android:value="60" android:id="@id/u_slider_fps" android:visibility="gone" android:valueFrom="15" android:valueTo="120" style="@style/StdSlider" />
+        <View android:background="?colorOutlineVariant" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="12.0dp" android:layout_marginBottom="4.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/lw_playback_speed" android:layout_weight="1.0" />
+            <TextView android:textAppearance="?textAppearanceLabelLarge" android:textColor="?colorPrimary" android:id="@id/u_speed_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1.0x" />
+        </LinearLayout>
+        <com.google.android.material.slider.Slider android:value="1.0" android:id="@id/u_slider_speed" android:valueFrom="0.25" android:valueTo="3.0" style="@style/StdSlider" />
+        <View android:background="?colorOutlineVariant" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="12.0dp" android:layout_marginBottom="4.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/lw_audio_pitch" android:layout_weight="1.0" />
+            <TextView android:textAppearance="?textAppearanceLabelLarge" android:textColor="?colorPrimary" android:id="@id/u_pitch_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1.0x" />
+        </LinearLayout>
+        <com.google.android.material.slider.Slider android:value="1.0" android:id="@id/u_slider_pitch" android:valueFrom="0.5" android:valueTo="2.0" style="@style/StdSlider" />
+        <View android:background="?colorOutlineVariant" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="12.0dp" android:layout_marginBottom="4.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textAppearance="?textAppearanceTitleSmall" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/lw_muted" android:layout_weight="1.0" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@id/u_switch_mute" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@id/u_btn_reset" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="@string/lw_reset" app:icon="@drawable/ic_restart" style="@style/Widget.Material3.Button.TextButton" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

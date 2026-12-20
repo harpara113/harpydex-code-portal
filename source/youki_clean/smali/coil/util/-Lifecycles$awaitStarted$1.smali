@@ -1,0 +1,84 @@
+.class final Lcoil/util/-Lifecycles$awaitStarted$1;
+.super Lf2/c;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcoil/util/-Lifecycles;->awaitStarted(Landroidx/lifecycle/r;Ld2/f;)Ljava/lang/Object;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation runtime Lf2/e;
+    c = "coil.util.-Lifecycles"
+    f = "Lifecycles.kt"
+    l = {
+        0x2c
+    }
+    m = "awaitStarted"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    k = 0x3
+    mv = {
+        0x2,
+        0x0,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# instance fields
+.field L$0:Ljava/lang/Object;
+
+.field L$1:Ljava/lang/Object;
+
+.field label:I
+
+.field synthetic result:Ljava/lang/Object;
+
+
+# direct methods
+.method public constructor <init>(Ld2/f;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ld2/f;",
+            ")V"
+        }
+    .end annotation
+
+    invoke-direct {p0, p1}, Lf2/c;-><init>(Ld2/f;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    iput-object p1, p0, Lcoil/util/-Lifecycles$awaitStarted$1;->result:Ljava/lang/Object;
+
+    iget p1, p0, Lcoil/util/-Lifecycles$awaitStarted$1;->label:I
+
+    const/high16 v0, -0x80000000
+
+    or-int/2addr p1, v0
+
+    iput p1, p0, Lcoil/util/-Lifecycles$awaitStarted$1;->label:I
+
+    const/4 p1, 0x0
+
+    invoke-static {p1, p0}, Lcoil/util/-Lifecycles;->awaitStarted(Landroidx/lifecycle/r;Ld2/f;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method

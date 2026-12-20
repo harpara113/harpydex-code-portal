@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="6.0dp" app:cardCornerRadius="14.0dp" app:cardElevation="2.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.youki.dex.livewallpaper.ui.editor.AspectRatioFrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/lw_item_thumb" android:background="?colorSurfaceVariant" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+        <View android:layout_gravity="bottom" android:background="@drawable/gradient_card_bottom" android:layout_width="match_parent" android:layout_height="56.0dp" />
+        <TextView android:textSize="13.0sp" android:textColor="@android:color/white" android:ellipsize="end" android:layout_gravity="bottom" android:id="@id/lw_item_name" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+        <com.google.android.material.card.MaterialCardView android:layout_gravity="end|top" android:id="@id/lw_item_active_badge" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="8.0dp" app:cardBackgroundColor="?colorPrimary" app:cardCornerRadius="20.0dp">
+            <ImageView android:padding="3.0dp" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_check_circle" app:tint="@android:color/white" />
+        </com.google.android.material.card.MaterialCardView>
+    </com.youki.dex.livewallpaper.ui.editor.AspectRatioFrameLayout>
+</com.google.android.material.card.MaterialCardView>

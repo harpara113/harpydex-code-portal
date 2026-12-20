@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:paddingTop="6.0dp" android:paddingBottom="6.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/contributor_slot_start" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <com.google.android.material.imageview.ShapeableImageView android:id="@id/contributor_avatar_start" android:layout_width="32.0dp" android:layout_height="32.0dp" android:scaleType="centerCrop" android:contentDescription="@null" app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CornerFull" />
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?colorOnSurfaceVariant" android:ellipsize="end" android:id="@id/contributor_name_start" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" android:layout_marginStart="10.0dp" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/contributor_slot_end" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+        <com.google.android.material.imageview.ShapeableImageView android:id="@id/contributor_avatar_end" android:layout_width="32.0dp" android:layout_height="32.0dp" android:scaleType="centerCrop" android:contentDescription="@null" app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CornerFull" />
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?colorOnSurfaceVariant" android:ellipsize="end" android:id="@id/contributor_name_end" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" android:layout_marginStart="10.0dp" />
+    </LinearLayout>
+</LinearLayout>

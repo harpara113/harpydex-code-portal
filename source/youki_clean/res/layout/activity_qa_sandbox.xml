@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="#0f1115" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="32.0dp">
+        <ImageView android:id="@id/qa_loading_media" android:visibility="gone" android:layout_width="120.0dp" android:layout_height="120.0dp" android:layout_marginBottom="16.0dp" android:scaleType="centerCrop" android:contentDescription="@string/qa_loading_gif_description" />
+        <VideoView android:id="@id/qa_loading_video" android:visibility="gone" android:layout_width="120.0dp" android:layout_height="120.0dp" android:layout_marginBottom="16.0dp" />
+        <ImageView android:id="@id/qa_loading_spinner" android:layout_width="64.0dp" android:layout_height="64.0dp" android:layout_marginBottom="16.0dp" android:src="@drawable/qa_loading_spinner_animated" android:contentDescription="@null" />
+        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/qa_please_wait" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/qa_please_wait" />
+        <TextView android:textSize="14.0sp" android:textColor="#a9b2c3" android:gravity="center" android:id="@id/qa_current_target" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" />
+        <TextView android:textSize="12.0sp" android:textColor="#6b7385" android:id="@id/qa_progress_counter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" />
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff6b6b" android:id="@id/qa_issues_counter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" />
+        <ProgressBar android:id="@id/qa_progress_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:max="100" android:progressTint="#7c93ff" style="?android:progressBarStyleHorizontal" />
+    </LinearLayout>
+</FrameLayout>
