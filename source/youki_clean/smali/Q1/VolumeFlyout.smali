@@ -6,7 +6,7 @@
 .field private static c:Landroid/os/Handler;
 .field private static d:Ljava/lang/Runnable;
 .field private static e:Landroid/widget/SeekBar;
-.field private static f:Ljava/lang/Runnable;
+.field static f:Ljava/lang/Runnable;
 
 .method static constructor <clinit>()V
     .locals 2
