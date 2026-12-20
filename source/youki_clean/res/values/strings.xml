@@ -306,7 +306,8 @@ All their data will be permanently erased."</string>
     <string name="direct_items">direct items</string>
     <string name="disable">Disable</string>
     <string name="disable_heads_up">Disable notification heads-up</string>
-    <string name="disable_heads_up_summary">"Disables Android's notification pop-ups"</string>
+    <string name="disable_heads_up_summary">Hides Android heads-up banners while YoukiDEX is the default home app. Notifications remain in the notification shade.</string>
+    <string name="notification_policy_access">Grant notification policy access</string>
     <string name="disable_taskbar_summary">"Disables Android's taskbar on large screen devices"</string>
     <string name="disable_taskbar_title">Disable taskbar</string>
     <string name="disabled">Disabled</string>

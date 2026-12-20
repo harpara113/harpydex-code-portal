@@ -2503,6 +2503,8 @@
 
     iput-object v1, p0, Lcom/youki/dex/services/NotificationService;->o:Landroid/content/SharedPreferences;
 
+    invoke-static {p0}, Lcom/youki/dex/services/NotificationService;->syncHeadsUpPolicy(Landroid/content/Context;)V
+
     invoke-interface {v1, p0}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
 
     iget-object v1, p0, Lcom/youki/dex/services/NotificationService;->o:Landroid/content/SharedPreferences;
@@ -3007,9 +3009,7 @@
 
     if-eqz v0, :cond_13
 
-    const-string v1, "dex_mode_active"
-
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    invoke-static {p0}, Lcom/youki/dex/services/NotificationService;->isDefaultLauncher(Landroid/content/Context;)Z
 
     move-result v0
 
@@ -3312,6 +3312,8 @@
 
     invoke-super {p0}, Landroid/service/notification/NotificationListenerService;->onListenerConnected()V
 
+    invoke-static {p0}, Lcom/youki/dex/services/NotificationService;->syncHeadsUpPolicy(Landroid/content/Context;)V
+
     new-instance v0, LQ1/MediaSessionTracker;
     invoke-direct {v0, p0}, LQ1/MediaSessionTracker;-><init>(Landroid/content/Context;)V
     iput-object v0, p0, Lcom/youki/dex/services/NotificationService;->mediaSessionTracker:LQ1/MediaSessionTracker;
@@ -3353,11 +3355,7 @@
 
     if-eqz v3, :cond_3b
 
-    const-string v6, "dex_mode_active"
-
-    const/4 v7, 0x0
-
-    invoke-interface {v3, v6, v7}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    invoke-static {v0}, Lcom/youki/dex/services/NotificationService;->isDefaultLauncher(Landroid/content/Context;)Z
 
     move-result v3
 
@@ -4537,6 +4535,8 @@
 .method public final onSharedPreferenceChanged(Landroid/content/SharedPreferences;Ljava/lang/String;)V
     .locals 7
 
+    invoke-static {p0}, Lcom/youki/dex/services/NotificationService;->syncHeadsUpPolicy(Landroid/content/Context;)V
+
     if-eqz p2, :cond_f
 
     invoke-virtual {p2}, Ljava/lang/String;->hashCode()I
@@ -5090,4 +5090,132 @@
     invoke-static {v0}, Lkotlin/jvm/internal/q;->i(Ljava/lang/String;)V
 
     throw v3
+.end method
+
+.method public static final isDefaultLauncher(Landroid/content/Context;)Z
+    .locals 2
+
+    const-string v0, "role"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-eqz v0, :not_home
+
+    check-cast v0, Landroid/app/role/RoleManager;
+
+    const-string v1, "android.app.role.HOME"
+
+    invoke-virtual {v0, v1}, Landroid/app/role/RoleManager;->isRoleHeld(Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
+
+    :not_home
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public static final syncHeadsUpPolicy(Landroid/content/Context;)V
+    .locals 7
+
+    # Android 15+ uses an app-associated AutomaticZenRule for this API.
+    # Avoid changing global DND behavior on older Android versions.
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x23
+
+    if-lt v0, v1, :policy_done
+
+    # Enable only when the switch is on and YoukiDEX owns the HOME role.
+    invoke-static {p0}, Lcom/youki/dex/services/NotificationService;->isDefaultLauncher(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :policy_disabled
+
+    invoke-static {p0}, Landroidx/preference/G;->b(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v1
+
+    const-string v2, "disable_heads_up"
+
+    const/4 v3, 0x1
+
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :policy_disabled
+
+    const/4 v3, 0x1
+
+    goto :policy_manager
+
+    :policy_disabled
+    const/4 v3, 0x0
+
+    :policy_manager
+    const-string v0, "notification"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    if-eqz v4, :policy_done
+
+    check-cast v4, Landroid/app/NotificationManager;
+
+    invoke-virtual {v4}, Landroid/app/NotificationManager;->isNotificationPolicyAccessGranted()Z
+
+    move-result v0
+
+    if-eqz v0, :policy_done
+
+    :try_start_heads_up
+    if-eqz v3, :policy_turn_off
+
+    # Allow calls (8) and alarms (1); suppress notification peek (16).
+    new-instance v5, Landroid/app/NotificationManager$Policy;
+
+    const/16 v0, 0x9
+
+    const/4 v1, 0x0
+
+    const/16 v2, 0x10
+
+    invoke-direct {v5, v0, v1, v1, v2}, Landroid/app/NotificationManager$Policy;-><init>(IIII)V
+
+    invoke-virtual {v4, v5}, Landroid/app/NotificationManager;->setNotificationPolicy(Landroid/app/NotificationManager$Policy;)V
+
+    const/4 v0, 0x2
+
+    invoke-virtual {v4, v0}, Landroid/app/NotificationManager;->setInterruptionFilter(I)V
+
+    goto :policy_done
+
+    :policy_turn_off
+    const/4 v0, 0x1
+
+    invoke-virtual {v4, v0}, Landroid/app/NotificationManager;->setInterruptionFilter(I)V
+
+    :try_end_heads_up
+    .catch Ljava/lang/Exception; {:try_start_heads_up .. :try_end_heads_up} :policy_error
+
+    goto :policy_done
+
+    :policy_error
+    move-exception v0
+
+    :policy_done
+    return-void
 .end method

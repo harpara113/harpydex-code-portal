@@ -3481,6 +3481,8 @@
 
     invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onResume()V
 
+    invoke-static {p0}, Lcom/youki/dex/services/NotificationService;->syncHeadsUpPolicy(Landroid/content/Context;)V
+
     invoke-static {p0}, LR1/k;->u(Landroid/content/Context;)Z
 
     move-result v0

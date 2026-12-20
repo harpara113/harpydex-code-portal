@@ -4155,6 +4155,8 @@
 
     invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onResume()V
 
+    invoke-static {p0}, Lcom/youki/dex/services/NotificationService;->syncHeadsUpPolicy(Landroid/content/Context;)V
+
     iget-object v0, p0, Lcom/youki/dex/activities/MainActivity;->permissionsDialog:Landroidx/appcompat/app/l;
 
     if-eqz v0, :cond_1
