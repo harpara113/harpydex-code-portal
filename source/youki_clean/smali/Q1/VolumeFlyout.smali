@@ -6,6 +6,7 @@
 .field private static c:Landroid/os/Handler;
 .field private static d:Ljava/lang/Runnable;
 .field private static e:Landroid/widget/SeekBar;
+.field private static f:Ljava/lang/Runnable;
 
 .method static constructor <clinit>()V
     .locals 2
@@ -63,6 +64,8 @@
     invoke-virtual {v7, v1}, Landroid/media/AudioManager;->getStreamVolume(I)I
     move-result v2
     invoke-virtual {v6, v2}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    invoke-static {v7, v6}, LQ1/VolumeFlyout;->scheduleRefresh(Landroid/media/AudioManager;Landroid/widget/SeekBar;)V
 
     sget-object v0, LQ1/VolumeFlyout;->c:Landroid/os/Handler;
     sget-object v1, LQ1/VolumeFlyout;->d:Ljava/lang/Runnable;
@@ -201,6 +204,8 @@
     sput-object v5, LQ1/VolumeFlyout;->a:Landroid/view/View;
     sput-object v6, LQ1/VolumeFlyout;->e:Landroid/widget/SeekBar;
 
+    invoke-static {v7, v6}, LQ1/VolumeFlyout;->scheduleRefresh(Landroid/media/AudioManager;Landroid/widget/SeekBar;)V
+
     sget-object v0, LQ1/VolumeFlyout;->c:Landroid/os/Handler;
     sget-object v1, LQ1/VolumeFlyout;->d:Ljava/lang/Runnable;
 
@@ -216,9 +221,44 @@
     return-void
 .end method
 
+
+.method private static scheduleRefresh(Landroid/media/AudioManager;Landroid/widget/SeekBar;)V
+    .locals 4
+
+    sget-object v0, LQ1/VolumeFlyout;->c:Landroid/os/Handler;
+
+    sget-object v1, LQ1/VolumeFlyout;->f:Ljava/lang/Runnable;
+    if-eqz v1, :create_refresh
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    :create_refresh
+    new-instance v1, LQ1/VolumeFlyout$2;
+
+    invoke-direct {v1, p0, p1}, LQ1/VolumeFlyout$2;-><init>(Landroid/media/AudioManager;Landroid/widget/SeekBar;)V
+
+    sput-object v1, LQ1/VolumeFlyout;->f:Ljava/lang/Runnable;
+
+    const-wide/16 v2, 0x78
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+.end method
+
 .method static hide()V
     .locals 3
 
+    sget-object v0, LQ1/VolumeFlyout;->c:Landroid/os/Handler;
+    sget-object v1, LQ1/VolumeFlyout;->f:Ljava/lang/Runnable;
+    if-eqz v1, :no_refresh_to_cancel
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    const/4 v1, 0x0
+    sput-object v1, LQ1/VolumeFlyout;->f:Ljava/lang/Runnable;
+
+    :no_refresh_to_cancel
     sget-object v0, LQ1/VolumeFlyout;->a:Landroid/view/View;
     if-eqz v0, :clear_fields
 
