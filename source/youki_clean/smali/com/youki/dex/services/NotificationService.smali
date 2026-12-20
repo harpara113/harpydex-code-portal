@@ -3353,6 +3353,8 @@
 
     const/4 v5, 0x0
 
+    const/4 v7, 0x0
+
     if-eqz v3, :cond_3b
 
     invoke-static {v0}, Lcom/youki/dex/services/NotificationService;->isDefaultLauncher(Landroid/content/Context;)Z
