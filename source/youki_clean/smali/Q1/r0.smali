@@ -54,7 +54,7 @@
 
     iget-object v2, v1, Lcom/youki/dex/services/NotificationService;->u:Landroid/widget/LinearLayout;
 
-    const/16 v3, 0x8
+    const/16 v3, 0x0
 
     const/4 v4, 0x1
 

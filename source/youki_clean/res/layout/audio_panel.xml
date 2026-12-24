@@ -7,7 +7,7 @@
     android:layout_height="64dp"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
-    android:background="@drawable/youki_volume_flyout_bg"
+    android:background="@drawable/yk_glass_panel_dialog"
     android:elevation="8dp">
 
     <ImageView

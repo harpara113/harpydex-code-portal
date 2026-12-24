@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="yk_accent">#FF5B9BFF</color>
+    <color name="yk_accent_dim">#FF3B6FD4</color>
+    <color name="yk_accent_soft">#335B9BFF</color>
+    <color name="yk_text">#FFF7FAFF</color>
+    <color name="yk_text_dim">#FFC6D2E6</color>
+    <color name="yk_text_faint">#FF93A4BF</color>
+    <color name="yk_divider">#2EFFFFFF</color>
+    <color name="yk_track">#FF3A4659</color>
+    <dimen name="yk_radius_panel">26dp</dimen>
+    <dimen name="yk_radius_card">20dp</dimen>
+    <dimen name="yk_radius_tile">18dp</dimen>
+    <dimen name="yk_pad_panel">18dp</dimen>
+</resources>

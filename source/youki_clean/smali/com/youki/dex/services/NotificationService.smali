@@ -2810,7 +2810,7 @@
 
     sget-object v10, Landroid/graphics/PorterDuff$Mode;->SRC_ATOP:Landroid/graphics/PorterDuff$Mode;
 
-    invoke-virtual {v5, v9, v10}, Landroid/graphics/drawable/Drawable;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
+    # glass: inline tint skipped
 
     :cond_5
     iget-object v5, p0, Lcom/youki/dex/services/NotificationService;->i:Landroid/widget/LinearLayout;
@@ -2825,7 +2825,7 @@
 
     aget v1, v1, v0
 
-    invoke-virtual {v5, v1}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
+    # glass: inline tint skipped
 
     :cond_6
     iget-object v1, p0, Lcom/youki/dex/services/NotificationService;->i:Landroid/widget/LinearLayout;

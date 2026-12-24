@@ -154,7 +154,7 @@
 
     iget-object v4, v3, Lcom/youki/dex/services/DockService;->M0:LO1/H;
 
-    iget v5, v3, Lcom/youki/dex/services/DockService;->I0:I
+    const/4 v5, 0x0
 
     iget-object v2, p0, LQ1/U;->k:Ljava/util/ArrayList;
 

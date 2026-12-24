@@ -44,13 +44,20 @@
 
     iget v6, p0, LQ1/m;->h:I
 
+    const/16 v7, 0x12
+
+    if-ne v6, v7, :cond_power
+
+    invoke-static {v5}, Lcom/youki/dex/desktop/ShutdownRoutine;->run(Landroid/content/Context;)V
+
+    return-void
+
+    :cond_power
     packed-switch v6, :pswitch_data_0
 
     sget p1, Lcom/youki/dex/services/DockService;->X0:I
 
     invoke-virtual {v5}, Lcom/youki/dex/services/DockService;->l()V
-
-    invoke-virtual {v5}, Lcom/youki/dex/services/DockService;->B()V
 
     iget-object p1, v5, Lcom/youki/dex/services/DockService;->y0:Landroid/os/Handler;
 

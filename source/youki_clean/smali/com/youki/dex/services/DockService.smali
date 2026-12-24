@@ -3595,16 +3595,6 @@
 .method public final D()V
     .locals 6
 
-    invoke-static {p0}, Lcom/youki/dex/widgets/DockActivation;->allowReveal(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :dock_reveal_go
-
-    return-void
-
-    :dock_reveal_go
-
     const/4 v0, 0x0
 
     iget-object v1, p0, Lcom/youki/dex/services/DockService;->z0:Lcom/youki/dex/widgets/HoverInterceptorLayout;
@@ -4483,8 +4473,19 @@
 
     iput v3, v1, Landroid/view/WindowManager$LayoutParams;->x:I
 
-    const/16 v3, 0x228
+    iget v3, v1, Landroid/view/WindowManager$LayoutParams;->flags:I
 
+    sget v6, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v7, 0x1f
+
+    if-lt v6, v7, :cond_blur_done
+
+    const v6, 0x40000000
+
+    or-int v3, v3, v6
+
+    :cond_blur_done
     iput v3, v1, Landroid/view/WindowManager$LayoutParams;->flags:I
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
@@ -8216,16 +8217,6 @@
 .method public final k()V
     .locals 4
 
-    invoke-static {p0}, Lcom/youki/dex/widgets/DockActivation;->allowHide(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :dock_go
-
-    return-void
-
-    :dock_go
-
     iget-object v0, p0, Lcom/youki/dex/services/DockService;->y0:Landroid/os/Handler;
 
     const-string v1, "dockHandler"
@@ -8461,8 +8452,6 @@
 
 .method public final onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
     .locals 10
-
-    invoke-static/range {p0 .. p1}, Lcom/youki/dex/widgets/DockActivation;->onA11y(Ljava/lang/Object;Landroid/view/accessibility/AccessibilityEvent;)V
 
     const-string v0, "event"
 
@@ -9019,6 +9008,8 @@
     .locals 6
 
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
+
+    invoke-static {p0}, LQ1/MediaSessionBridge;->install(Landroid/content/Context;)V
 
     sput-object p0, Ld1/d;->d:Lcom/youki/dex/services/DockService;
 
@@ -9672,31 +9663,6 @@
 
     if-ne v1, v8, :cond_4b
 
-    # Show the YoukiDEX volume flyout on hardware volume key release.
-    # The event is deliberately not consumed; Android volume handling continues.
-    invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
-    move-result v1
-
-    const/16 v2, 0x18
-
-    if-eq v1, v2, :youki_volume_key
-
-    const/16 v2, 0x19
-
-    if-ne v1, v2, :youki_volume_done
-
-    :youki_volume_key
-    iget-object v2, p0, Lcom/youki/dex/services/DockService;->F0:Landroid/content/Context;
-
-    if-eqz v2, :youki_volume_done
-
-    iget-object v3, p0, Lcom/youki/dex/services/DockService;->V:Landroid/view/WindowManager;
-
-    if-eqz v3, :youki_volume_done
-
-    invoke-static {v2, v3}, LQ1/VolumeFlyout;->show(Landroid/content/Context;Landroid/view/WindowManager;)V
-
-    :youki_volume_done
     invoke-virtual {p1}, Landroid/view/KeyEvent;->isAltPressed()Z
 
     move-result v1
@@ -12356,6 +12322,23 @@
 
     iput-object v5, v0, Lcom/youki/dex/services/DockService;->i0:Landroid/view/WindowManager$LayoutParams;
 
+    iget-object v5, v0, Lcom/youki/dex/services/DockService;->i0:Landroid/view/WindowManager$LayoutParams;
+
+    iget v6, v5, Landroid/view/WindowManager$LayoutParams;->flags:I
+
+    sget v7, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v8, 0x1f
+
+    if-lt v7, v8, :cond_blur_done_main
+
+    const v7, 0x40000000
+
+    or-int v6, v6, v7
+
+    :cond_blur_done_main
+    iput v6, v5, Landroid/view/WindowManager$LayoutParams;->flags:I
+
     iget-object v6, v0, Lcom/youki/dex/services/DockService;->p:Landroid/content/SharedPreferences;
 
     if-eqz v6, :cond_48
@@ -12368,7 +12351,7 @@
 
     if-eqz v6, :cond_e
 
-    move v7, v10
+    const/4 v7, -0x1
 
     goto :goto_8
 
@@ -12917,7 +12900,7 @@
 
     invoke-direct {v2, v3}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
 
-    const/4 v3, 0x4
+    const/4 v3, 0x2
 
     invoke-static {v0, v1, v2, v3}, Landroidx/core/app/d;->i(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)V
 
@@ -12932,6 +12915,8 @@
     const-string v5, "dock_service_action"
 
     invoke-direct {v2, v5}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
+
+    const/4 v3, 0x2
 
     invoke-static {v0, v1, v2, v3}, Landroidx/core/app/d;->i(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)V
 
@@ -12989,7 +12974,7 @@
 
     invoke-direct {v2, v3}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
 
-    const/4 v3, 0x4
+    const/4 v3, 0x2
 
     invoke-static {v0, v1, v2, v3}, Landroidx/core/app/d;->i(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)V
 
@@ -13023,6 +13008,8 @@
 
     invoke-direct {v2, v3}, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V
 
+    const/4 v8, 0x2
+
     invoke-static {v0, v1, v2, v8}, Landroidx/core/app/d;->i(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)V
 
     invoke-virtual {v0}, Lcom/youki/dex/services/DockService;->K()V
@@ -13049,7 +13036,7 @@
 
     if-eqz v2, :cond_21
 
-    const/4 v3, 0x4
+    const/4 v3, 0x2
 
     invoke-static {v0, v2, v1, v3}, Landroidx/core/app/d;->i(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)V
 
@@ -13077,7 +13064,7 @@
 
     iget-object v2, v0, Lcom/youki/dex/services/DockService;->u0:Lcom/youki/dex/services/DockService$onServiceConnected$37;
 
-    const/4 v3, 0x4
+    const/4 v3, 0x2
 
     invoke-static {v0, v2, v1, v3}, Landroidx/core/app/d;->i(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)V
 
@@ -13096,6 +13083,8 @@
     invoke-direct {v2, v0}, Lcom/youki/dex/services/DockService$onServiceConnected$38;-><init>(Lcom/youki/dex/services/DockService;)V
 
     iput-object v2, v0, Lcom/youki/dex/services/DockService;->v0:Lcom/youki/dex/services/DockService$onServiceConnected$38;
+
+    const/4 v3, 0x2
 
     invoke-static {v0, v2, v1, v3}, Landroidx/core/app/d;->i(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)V
 
@@ -13116,6 +13105,8 @@
     new-instance v4, Lcom/youki/dex/server/ShellManager$init$receiver$1;
 
     invoke-direct {v4}, Lcom/youki/dex/server/ShellManager$init$receiver$1;-><init>()V
+
+    const/4 v3, 0x2
 
     invoke-static {v1, v4, v2, v3}, Landroidx/core/app/d;->i(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)V
 
@@ -14286,9 +14277,9 @@
     goto :goto_1
 
     :cond_8
+    :goto_1
     const/4 v0, -0x1
 
-    :goto_1
     iput v0, p2, Landroid/view/WindowManager$LayoutParams;->screenOrientation:I
 
     iget-object p1, p0, Lcom/youki/dex/services/DockService;->V:Landroid/view/WindowManager;
@@ -14791,8 +14782,6 @@
 
 .method public final onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 1
-
-    invoke-static {p0}, Lcom/youki/dex/widgets/DockActivation;->touched(Ljava/lang/Object;)V
 
     const-string v0, "view"
 

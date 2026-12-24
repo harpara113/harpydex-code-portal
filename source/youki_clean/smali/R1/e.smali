@@ -42,107 +42,14 @@
 .end method
 
 .method public static b(Landroid/content/Context;Landroid/content/SharedPreferences;Landroid/view/View;)V
-    .locals 2
+    .locals 0
 
-    const-string v0, "context"
-
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/q;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const-string v0, "sp"
-
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/q;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const-string v0, "view"
-
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/q;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const-string v0, "theme"
-
-    const-string v1, "dark"
-
-    invoke-interface {p1, v0, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "fully_transparent"
-
-    invoke-static {v0, v1}, Lkotlin/jvm/internal/q;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    const/4 p0, 0x0
-
-    invoke-virtual {p2, p0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    return-void
-
-    :cond_0
-    invoke-static {p1, p0}, LR1/e;->g(Landroid/content/SharedPreferences;Landroid/content/Context;)[I
-
-    move-result-object p0
-
-    const/4 p1, 0x0
-
-    aget p1, p0, p1
-
-    invoke-static {p1, p2}, LR1/e;->a(ILandroid/view/View;)V
-
-    invoke-virtual {p2}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_1
-
-    const/4 p2, 0x1
-
-    aget p0, p0, p2
-
-    invoke-virtual {p1, p0}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
-
-    :cond_1
     return-void
 .end method
 
 .method public static c(Landroid/content/Context;Landroid/content/SharedPreferences;Landroid/view/View;)V
-    .locals 1
+    .locals 0
 
-    const-string v0, "context"
-
-    invoke-static {p0, v0}, Lkotlin/jvm/internal/q;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const-string v0, "sp"
-
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/q;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    const-string v0, "view"
-
-    invoke-static {p2, v0}, Lkotlin/jvm/internal/q;->e(Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {p1, p0}, LR1/e;->g(Landroid/content/SharedPreferences;Landroid/content/Context;)[I
-
-    move-result-object p0
-
-    const/4 p1, 0x2
-
-    aget p1, p0, p1
-
-    invoke-static {p1, p2}, LR1/e;->a(ILandroid/view/View;)V
-
-    const/4 p1, 0x3
-
-    aget p0, p0, p1
-
-    invoke-virtual {p2}, Landroid/view/View;->getBackground()Landroid/graphics/drawable/Drawable;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_0
-
-    invoke-virtual {p1, p0}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
-
-    :cond_0
     return-void
 .end method
 

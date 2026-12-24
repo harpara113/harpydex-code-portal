@@ -1,60 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <LinearLayout android:orientation="vertical" android:id="@id/notification_area" android:background="@drawable/round_rect" android:paddingTop="4.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:id="@id/notification_area" android:background="@drawable/yk_glass_panel" android:paddingTop="4.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
         <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40.0dp" android:paddingStart="16.0dp" android:paddingEnd="8.0dp">
             <ImageView android:layout_width="16.0dp" android:layout_height="16.0dp" android:src="@drawable/ic_notifications" android:tint="#ccffffff" android:layout_marginEnd="8.0dp" />
-            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/notifications" android:layout_weight="1.0" android:letterSpacing="0.05" />
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#FFF7FAFF" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/notifications" android:layout_weight="1.0" android:letterSpacing="0.05" />
             <ImageButton android:id="@id/cancel_all_n_btn" android:padding="8.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_notification_clear_all" android:tint="#ccffffff" style="?android:buttonBarButtonStyle" />
         </LinearLayout>
         <View android:background="#22ffffff" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
         <androidx.recyclerview.widget.RecyclerView android:id="@id/notification_lv" android:fadingEdgeLength="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:requiresFadingEdge="vertical" />
     </LinearLayout>
-    <LinearLayout android:orientation="vertical" android:id="@id/qs_area" android:background="@drawable/round_rect" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp">
+    <LinearLayout android:orientation="vertical" android:id="@id/qs_area" android:background="@drawable/yk_glass_panel" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp">
         <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dp" android:layout_marginHorizontal="2.0dp">
-            <ImageView android:id="@id/volume_btn" android:background="@drawable/circle" android:padding="7.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_audio_music" />
+            <ImageView android:id="@id/volume_btn" android:background="@drawable/yk_glass_circle" android:padding="7.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_audio_music" />
             <SeekBar android:id="@id/volume_seekbar" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
         </LinearLayout>
         <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:layout_marginBottom="8.0dp" android:layout_marginHorizontal="2.0dp">
-            <ImageView android:id="@id/brightness_btn" android:background="@drawable/circle" android:padding="7.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_brightness" />
+            <ImageView android:id="@id/brightness_btn" android:background="@drawable/yk_glass_circle" android:padding="7.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_brightness" />
             <SeekBar android:id="@id/brightness_seekbar" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dp">
-            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/wifi_tile" android:background="@drawable/search_background" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="10.0dp" android:paddingEnd="10.0dp">
-                <ImageView android:id="@id/wifi_btn" android:background="@drawable/circle" android:padding="9.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_wifi_on" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/wifi_tile" android:background="@drawable/yk_glass_pill_inset" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="10.0dp" android:paddingEnd="10.0dp">
+                <ImageView android:id="@id/wifi_btn" android:background="@drawable/yk_glass_circle" android:padding="9.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_wifi_on" />
                 <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10.0dp">
-                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wi_fi" />
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#FFF7FAFF" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wi_fi" />
                     <TextView android:textSize="11.0sp" android:textColor="#ccffffff" android:id="@id/wifi_ssid_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
                 </LinearLayout>
             </LinearLayout>
-            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/bluetooth_tile" android:background="@drawable/search_background" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" android:layout_marginStart="8.0dp">
-                <ImageView android:id="@id/bluetooth_btn" android:background="@drawable/circle" android:padding="10.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_bluetooth" />
-                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bluetooth" android:layout_marginStart="10.0dp" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/bluetooth_tile" android:background="@drawable/yk_glass_pill_inset" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" android:layout_marginStart="8.0dp">
+                <ImageView android:id="@id/bluetooth_btn" android:background="@drawable/yk_glass_circle" android:padding="10.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_bluetooth" />
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#FFF7FAFF" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bluetooth" android:layout_marginStart="10.0dp" />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
             <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
-                <ImageView android:id="@id/notifications_btn" android:background="@drawable/circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_notifications" />
+                <ImageView android:id="@id/notifications_btn" android:background="@drawable/yk_glass_circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_notifications" />
                 <TextView android:textSize="9.0sp" android:textColor="#ccffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@string/notifications" />
             </LinearLayout>
             <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
-                <ImageView android:id="@id/btn_orientation" android:background="@drawable/circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_screen_rotation_off" />
+                <ImageView android:id="@id/btn_orientation" android:background="@drawable/yk_glass_circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_screen_rotation_off" />
                 <TextView android:textSize="9.0sp" android:textColor="#ccffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@string/rotation" />
             </LinearLayout>
             <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
-                <ImageView android:id="@id/btn_touch_mode" android:background="@drawable/circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_touch_mode" />
+                <ImageView android:id="@id/btn_touch_mode" android:background="@drawable/yk_glass_circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_touch_mode" />
                 <TextView android:textSize="9.0sp" android:textColor="#ccffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@string/touch" />
             </LinearLayout>
             <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
-                <ImageView android:id="@id/btn_screenshot" android:background="@drawable/circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_screenshot" />
+                <ImageView android:id="@id/btn_screenshot" android:background="@drawable/yk_glass_circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_screenshot" />
                 <TextView android:textSize="9.0sp" android:textColor="#ccffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@string/screenshot" />
             </LinearLayout>
             <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
-                <ImageView android:id="@id/btn_screencast" android:background="@drawable/circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_screencap" />
+                <ImageView android:id="@id/btn_screencast" android:background="@drawable/yk_glass_circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_screencap" />
                 <TextView android:textSize="9.0sp" android:textColor="#ccffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@string/record" />
             </LinearLayout>
             <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
-                <ImageView android:id="@id/btn_settings" android:background="@drawable/circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_settings" />
+                <ImageView android:id="@id/btn_settings" android:background="@drawable/yk_glass_circle" android:padding="9.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_settings" />
                 <TextView android:textSize="9.0sp" android:textColor="#ccffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@string/settings" />
             </LinearLayout>
         </LinearLayout>

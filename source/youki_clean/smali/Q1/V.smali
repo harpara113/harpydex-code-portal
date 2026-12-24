@@ -555,6 +555,12 @@
     sput-object v0, LR1/c;->b:Ljava/util/Set;
 
     :cond_13
+    iget-object v0, p0, LQ1/V;->h:Lcom/youki/dex/services/DockService;
+
+    invoke-static {p1, v0}, LQ1/V;->pinnedOrCurrent(Ljava/util/ArrayList;Lcom/youki/dex/services/DockService;)Ljava/util/ArrayList;
+
+    move-result-object p1
+
     return-object p1
 
     :cond_14
@@ -592,4 +598,63 @@
     invoke-static {p1}, Lkotlin/jvm/internal/q;->i(Ljava/lang/String;)V
 
     throw v1
+.end method
+
+.method private static pinnedOrCurrent(Ljava/util/ArrayList;Lcom/youki/dex/services/DockService;)Ljava/util/ArrayList;
+    .locals 6
+
+    iget-object v0, p1, Lcom/youki/dex/services/DockService;->F0:Landroid/content/Context;
+
+    if-nez v0, :cond_0
+
+    return-object p0
+
+    :cond_0
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-virtual {p0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_0
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_done
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, LK1/b;
+
+    const-string v4, "dock_pinned.lst"
+
+    invoke-static {v0, v3, v4}, LR1/c;->i(Landroid/content/Context;LK1/b;Ljava/lang/String;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_add
+
+    iget-object v4, v3, LK1/b;->b:Ljava/lang/String;
+
+    sget-object v5, LR1/c;->a:Ljava/lang/String;
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_skip
+
+    :cond_add
+    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_skip
+    goto :goto_0
+
+    :cond_done
+    return-object v1
 .end method

@@ -10,6 +10,10 @@
         <Preference android:title="@string/theme_main_color_title" android:key="theme_main_color" android:summary="@string/theme_main_color_summary" />
         <SwitchPreferenceCompat android:title="@string/override_dock_background_opacity" android:key="override_dock_background_alpha" android:defaultValue="false" />
         <com.youki.dex.preferences.SliderPreference android:title="@string/dock_background_opacity" android:key="dock_background_alpha" android:dependency="override_dock_background_alpha" android:defaultValue="255" />
+        <ListPreference android:title="Glass material" android:key="glass_style" android:defaultValue="liquid" android:entries="@array/yk_glass_styles" android:entryValues="@array/yk_glass_style_values" android:summary="Liquid Glass depth, Mica tint, or solid surfaces" />
+        <ListPreference android:title="Glass accent" android:key="glass_accent" android:defaultValue="blue" android:entries="@array/yk_glass_accents" android:entryValues="@array/yk_glass_accent_values" android:summary="Accent color for highlights and controls" />
+        <ListPreference android:title="Glass transparency" android:key="glass_transparency" android:defaultValue="22" android:entries="@array/yk_glass_transparency" android:entryValues="@array/yk_glass_transparency_values" android:summary="More transparency lets the backdrop blur through" />
+        <SwitchPreferenceCompat android:title="Glass blur" android:key="glass_blur" android:defaultValue="true" android:summary="Blur the content behind dock and panels" />
         <Preference android:title="@string/dock_layout" android:key="dock_layout" />
         <ListPreference android:entries="@array/icon_shapes" android:title="@string/icon_shape_title" android:key="icon_shape" android:defaultValue="circle" android:entryValues="@array/icon_shapes_values" />
         <SwitchPreferenceCompat android:title="@string/round_dock" android:key="round_dock" android:defaultValue="false" />

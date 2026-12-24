@@ -720,6 +720,8 @@
 
     if-eqz v13, :cond_41
 
+    const/16 v12, 0x28
+
     invoke-static {v13, v12}, LR1/u0;->a(Landroid/content/Context;I)I
 
     move-result v12

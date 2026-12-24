@@ -136,6 +136,16 @@
 
     if-eqz v0, :cond_2
 
+    iget-object v6, v12, Lcom/youki/dex/services/NotificationService;->p:Landroid/view/View;
+
+    if-eqz v6, :cond_2
+
+    invoke-virtual {v6}, Landroid/view/View;->isAttachedToWindow()Z
+
+    move-result v6
+
+    if-nez v6, :cond_2
+
     goto/16 :goto_1c
 
     :cond_2
@@ -200,6 +210,8 @@
     move-result-object v7
 
     iput-object v7, v12, Lcom/youki/dex/services/NotificationService;->p:Landroid/view/View;
+
+    invoke-static {v12, v7}, Lcom/youki/dex/widgets/GlassTheme;->applyPanel(Landroid/content/Context;Landroid/view/View;)V
 
     invoke-static {v7}, LJ0/b;->f(Landroid/view/View;)V
 

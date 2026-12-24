@@ -56,7 +56,7 @@
 
     iget-object v2, v1, Lcom/youki/dex/services/NotificationService;->p:Landroid/view/View;
 
-    invoke-static {v2}, Lkotlin/jvm/internal/q;->b(Ljava/lang/Object;)V
+    if-eqz v2, :cond_1
 
     invoke-virtual {v2}, Landroid/view/View;->getMeasuredHeight()I
 
@@ -74,7 +74,7 @@
 
     iget-object p2, v1, Lcom/youki/dex/services/NotificationService;->p:Landroid/view/View;
 
-    invoke-static {p2}, Lkotlin/jvm/internal/q;->b(Ljava/lang/Object;)V
+    if-eqz p2, :cond_1
 
     invoke-virtual {p2}, Landroid/view/View;->getX()F
 

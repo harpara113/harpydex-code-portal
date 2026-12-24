@@ -4,10 +4,15 @@ import android.accessibilityservice.AccessibilityService;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.res.Configuration;
 import android.graphics.PixelFormat;
 import android.graphics.Point;
 import android.graphics.Rect;
+import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -20,12 +25,16 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.Interpolator;
 import android.widget.PopupWindow;
+import android.widget.TextView;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -36,11 +45,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
-/** Windows-style auto-hide controller for the YoukiDEX dock. */
+/** Windows-style auto-hide controller with premium animations for the YoukiDEX dock. */
 public final class DockActivation implements View.OnHoverListener, Runnable {
     private static final String TAG = "DockAct";
-    private static final long TICK_MS = 100L, OWN_SCAN_MS = 400L, FS_POLL_MS = 2000L, FS_CONFIRM_MS = 250L;
-    private static final long TOUCH_HOLD_MS = 2000L, PENDING_TIMEOUT_MS = 1500L;
+    private static final long TICK_MS = 16L;
+    private static final long OWN_SCAN_MS = 400L;
+    private static final long FS_POLL_MS = 2000L;
+    private static final long FS_CONFIRM_MS = 250L;
+    private static final long TOUCH_HOLD_MS = 2000L;
+    private static final long PENDING_TIMEOUT_MS = 300L;
     private static final int DEFAULT_DP = 10, MIN_DP = 2, MAX_DP = 64, GONE_TICKS = 600;
     private static final String[] NEEDED = {"z0", "U", "P", "Q", "i0", "V", "I0", "f0", "F0", "p", "y0"};
 
@@ -50,6 +63,17 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
     private static DockActivation sCurrent;
     private static boolean sLifecycleRegistered;
     private static volatile boolean sSearchOpen;
+
+    // Animation constants
+    private static final int DURATION_ENTRANCE = 350;
+    private static final int DURATION_EXIT = 250;
+    private static final int DURATION_STAGGER = 40;
+    private static final int DURATION_HOVER = 120;
+    private static final int DURATION_PRESS = 80;
+    private static final float PRESS_SCALE = 0.92f;
+    private static final Interpolator EASE_OUT_QUART = new android.view.animation.PathInterpolator(0.4f, 0f, 0.2f, 1f);
+    private static final Interpolator EASE_IN_QUART = new AccelerateInterpolator(2f);
+    private static final Interpolator EASE_OUT_EXPO = new DecelerateInterpolator(2f);
 
     private final Object svc;
     private final View.OnHoverListener inner;
@@ -84,6 +108,18 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
     private View guard;
     private WindowManager.LayoutParams guardLp;
     private int guardPx;
+    private boolean homeValue = true;
+    private long homeCheckedAt = -2000L;
+
+    // Animation state
+    private boolean animatingEntrance, animatingExit;
+    private View entranceView;
+    private ViewGroup magRv;
+    private String lastMediaTitle;
+    private boolean clockHooked;
+    private boolean searchHooked;
+    private Boolean lastMenuShown;
+    private long powerSeenAt;
 
     private DockActivation(Object svc, View.OnHoverListener inner) {
         this.svc = svc;
@@ -118,6 +154,7 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
     public static boolean allowReveal(Object svc) {
         try {
             DockActivation a = of(svc);
+            if (!a.isHome() || a.portrait()) { Log.i(TAG, "reveal blocked: not home or portrait"); return false; }
             View u = a.view("U");
             boolean shown = u != null && u.getVisibility() == View.VISIBLE;
             if (shown && (!a.hiding || a.hideForced)) {
@@ -141,7 +178,16 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
 
     public static boolean key(Object svc, KeyEvent e) {
         try {
-            if (e.getKeyCode() != KeyEvent.KEYCODE_F4 || e.isAltPressed()) return false;
+            int code = e.getKeyCode();
+            if (!e.isAltPressed() && (code == KeyEvent.KEYCODE_F5 || code == KeyEvent.KEYCODE_F6)) {
+                if (e.getAction() == KeyEvent.ACTION_DOWN) {
+                    AudioManager am = (AudioManager) ((Context) svc).getSystemService(Context.AUDIO_SERVICE);
+                    if (am != null) am.adjustStreamVolume(AudioManager.STREAM_MUSIC,
+                            code == KeyEvent.KEYCODE_F5 ? AudioManager.ADJUST_LOWER : AudioManager.ADJUST_RAISE, 0);
+                }
+                return true;
+            }
+            if (code != KeyEvent.KEYCODE_F4 || e.isAltPressed()) return false;
             if (e.getAction() == KeyEvent.ACTION_UP) of(svc).toggle();
             return true;
         } catch (Throwable t) { Log.e(TAG, "key", t); return false; }
@@ -191,6 +237,32 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
     private int dp(int v) { return Math.round(v * ctx().getResources().getDisplayMetrics().density); }
     private boolean hidden() { View u = view("U"); return u != null && u.getVisibility() != View.VISIBLE; }
 
+    /** Default-home check (cached 1s): the dock only lives while YoukiDEX is the home app. */
+    private boolean isHome() {
+        long now = SystemClock.uptimeMillis();
+        if (now - homeCheckedAt < 1000L) return homeValue;
+        homeCheckedAt = now;
+        try {
+            Context c = ctx();
+            if (Build.VERSION.SDK_INT >= 29) {
+                Object rm = c.getSystemService(Context.ROLE_SERVICE);
+                homeValue = rm != null && ((android.app.role.RoleManager) rm).isRoleHeld(android.app.role.RoleManager.ROLE_HOME);
+            } else {
+                Intent i = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+                ResolveInfo ri = c.getPackageManager().resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY);
+                homeValue = ri != null && ri.activityInfo != null && c.getPackageName().equals(ri.activityInfo.packageName);
+            }
+        } catch (Throwable t) { homeValue = true; Log.e(TAG, "isHome", t); }
+        return homeValue;
+    }
+
+    /** The dock is landscape-only. */
+    private boolean portrait() {
+        try {
+            return ctx().getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
+        } catch (Throwable t) { return false; }
+    }
+
     private int computeAreaPx() {
         int dp = DEFAULT_DP;
         try {
@@ -206,8 +278,247 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
         return Math.max(1, dp(dp));
     }
 
+    // ================= Animation utilities =================
+
+    private void animateDockEntrance(View dockView) {
+        if (dockView == null || animatingEntrance) return;
+        animatingEntrance = true;
+        entranceView = dockView;
+
+        // Cancel any existing animations
+        dockView.animate().cancel();
+
+        // Start from below screen, invisible
+        int startY = dockView.getHeight();
+        dockView.setTranslationY(startY);
+        dockView.setAlpha(0f);
+        dockView.setVisibility(View.VISIBLE);
+
+        // Animate entrance (springy)
+        dockView.animate()
+            .translationY(0f)
+            .alpha(1f)
+            .setDuration(DURATION_ENTRANCE)
+            .setInterpolator(new android.view.animation.OvershootInterpolator(1.1f))
+            .setListener(new android.animation.AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(android.animation.Animator animation) {
+                    animatingEntrance = false;
+                    entranceView = null;
+                    // Trigger staggered icon entrance
+                    staggerIconEntrance();
+                }
+            })
+            .start();
+
+        // Subtle scale pop for glass feel
+        dockView.setScaleX(0.97f);
+        dockView.setScaleY(0.97f);
+        dockView.animate()
+            .scaleX(1f)
+            .scaleY(1f)
+            .setDuration(DURATION_ENTRANCE - 50)
+            .setInterpolator(EASE_OUT_EXPO)
+            .start();
+    }
+
+    private void animateDockExit(View dockView, Runnable onComplete) {
+        if (dockView == null || animatingExit) return;
+        animatingExit = true;
+
+        dockView.animate().cancel();
+
+        dockView.animate()
+            .translationY(dockView.getHeight())
+            .alpha(0f)
+            .scaleX(0.97f)
+            .scaleY(0.97f)
+            .setDuration(DURATION_EXIT)
+            .setInterpolator(EASE_IN_QUART)
+            .setListener(new android.animation.AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(android.animation.Animator animation) {
+                    animatingExit = false;
+                    dockView.setVisibility(View.GONE);
+                    dockView.setTranslationY(0f);
+                    dockView.setAlpha(1f);
+                    dockView.setScaleX(1f);
+                    dockView.setScaleY(1f);
+                    if (onComplete != null) onComplete.run();
+                }
+            })
+            .start();
+    }
+
+    private void staggerIconEntrance() {
+        View tray = byId("system_tray");
+        if (tray != null) {
+            tray.setAlpha(0f);
+            tray.animate().alpha(1f).setDuration(220).setStartDelay(120)
+                .setInterpolator(EASE_OUT_QUART).start();
+        }
+        View appsLv = view("apps_lv");
+        if (!(appsLv instanceof ViewGroup)) return;
+        ViewGroup rv = (ViewGroup) appsLv;
+        int childCount = rv.getChildCount();
+        if (childCount == 0) return;
+
+        for (int i = 0; i < childCount; i++) {
+            final View child = rv.getChildAt(i);
+            if (child == null) continue;
+
+            // Start invisible and below
+            child.setAlpha(0f);
+            child.setTranslationY(dp(30));
+            child.setScaleX(0.9f);
+            child.setScaleY(0.9f);
+
+            child.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(DURATION_ENTRANCE - 80)
+                .setInterpolator(EASE_OUT_QUART)
+                .setStartDelay(i * DURATION_STAGGER)
+                .start();
+        }
+    }
+
+    private void animateIconPress(View icon, boolean press) {
+        if (icon == null) return;
+        icon.animate().cancel();
+        if (press) {
+            icon.animate()
+                .scaleX(PRESS_SCALE)
+                .scaleY(PRESS_SCALE)
+                .alpha(0.7f)
+                .setDuration(DURATION_PRESS)
+                .setInterpolator(EASE_OUT_QUART)
+                .start();
+        } else {
+            icon.animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .alpha(1f)
+                .setDuration(DURATION_HOVER)
+                .setInterpolator(EASE_OUT_QUART)
+                .start();
+        }
+    }
+
+    private void animateIconHover(View icon, boolean enter) {
+        if (icon == null) return;
+        icon.animate().cancel();
+        if (enter) {
+            icon.animate()
+                .scaleX(1.06f)
+                .scaleY(1.06f)
+                .setDuration(DURATION_HOVER)
+                .setInterpolator(EASE_OUT_QUART)
+                .start();
+            // Show highlight background if exists
+            View highlight = icon.findViewWithTag("hover_highlight");
+            if (highlight != null) {
+                highlight.setAlpha(0f);
+                highlight.setVisibility(View.VISIBLE);
+                highlight.animate()
+                    .alpha(0.15f)
+                    .setDuration(DURATION_HOVER)
+                    .start();
+            }
+        } else {
+            icon.animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(DURATION_HOVER)
+                .setInterpolator(EASE_OUT_QUART)
+                .start();
+            View highlight = icon.findViewWithTag("hover_highlight");
+            if (highlight != null) {
+                highlight.animate()
+                    .alpha(0f)
+                    .setDuration(DURATION_HOVER)
+                    .setListener(new android.animation.AnimatorListenerAdapter() {
+                        @Override
+                        public void onAnimationEnd(android.animation.Animator animation) {
+                            highlight.setVisibility(View.GONE);
+                        }
+                    })
+                    .start();
+            }
+        }
+    }
+
+    private void animateVisualizerBurst() {
+        try {
+            View viz = byId("media_visualizer");
+            if (!(viz instanceof android.view.ViewGroup)) return;
+            android.view.ViewGroup g = (android.view.ViewGroup) viz;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                final View bar = g.getChildAt(i);
+                if (bar == null || bar.getLayoutParams() == null) continue;
+                final int base = bar.getLayoutParams().height;
+                if (base <= 0) continue;
+                android.animation.ValueAnimator va = android.animation.ValueAnimator.ofInt(
+                    base, base + dp(5 + (i % 3) * 5), base);
+                va.setDuration(620);
+                va.setStartDelay(i * 45L);
+                va.setInterpolator(EASE_OUT_QUART);
+                va.addUpdateListener(a -> {
+                    android.view.ViewGroup.LayoutParams lp2 = bar.getLayoutParams();
+                    lp2.height = (Integer) a.getAnimatedValue();
+                    bar.setLayoutParams(lp2);
+                });
+                va.start();
+            }
+        } catch (Throwable t) { Log.e(TAG, "visualizer", t); }
+    }
+
+    /** Soft crossfade whenever the clock minute changes. */
+    private void hookClock() {
+        try {
+            if (clockHooked) return;
+            View c = byId("date_btn");
+            if (!(c instanceof TextView)) return;
+            clockHooked = true;
+            final TextView clock = (TextView) c;
+            clock.addTextChangedListener(new android.text.TextWatcher() {
+                public void beforeTextChanged(CharSequence s, int a, int b, int d) { }
+                public void onTextChanged(CharSequence s, int a, int b, int d) { }
+                public void afterTextChanged(android.text.Editable e) {
+                    clock.animate().cancel();
+                    clock.setAlpha(0.55f);
+                    clock.animate().alpha(1f).setDuration(260)
+                        .setInterpolator(EASE_OUT_QUART).start();
+                }
+            });
+        } catch (Throwable t) { Log.e(TAG, "hookClock", t); }
+    }
+
+    private void animateMediaArtworkPulse() {
+        animateVisualizerBurst();
+        View artwork = byId("media_artwork");
+        if (artwork == null) return;
+        artwork.animate().cancel();
+        artwork.animate()
+            .scaleX(1.08f)
+            .scaleY(1.08f)
+            .setDuration(300)
+            .setInterpolator(EASE_OUT_QUART)
+            .withEndAction(() -> {
+                artwork.animate()
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(400)
+                    .setInterpolator(EASE_OUT_EXPO)
+                    .start();
+            })
+            .start();
+    }
+
     // ================= strip (collapsed dock) =================
-    private boolean suppressStrip() { return fullscreen && !fsOverride; }
+    private boolean suppressStrip() { return !isHome() || portrait() || (fullscreen && !fsOverride); }
 
     private void collapseNow() {
         try {
@@ -256,122 +567,35 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
             int full = fi(svc, "I0");
             if (stripPx > 0 && l.height == stripPx && full > 0) { l.height = full; changed = true; }
         }
-        collapsed = false; stripPx = -1;
-        if (changed && z != null && w != null && l != null && z.isAttachedToWindow()) w.updateViewLayout(z, l);
-        if (l != null) Log.i(TAG, "expanded y=" + l.y + " h=" + l.height + " w=" + l.width + " gapGuess=" + gapGuess);
-        if (gapGuess > 0 && !fb(svc, "f0")) ensureGuard(gapGuess);
+        if (changed && z != null && z.isAttachedToWindow() && w != null) w.updateViewLayout(z, l);
+        if (z != null) animateDockEntrance(z);
+        collapsed = false;
     }
 
-    private void reveal() throws Exception {
-        expandNow();
-        pendingHide = false;
-        Method m = sReveal;
-        if (m == null) { m = svc.getClass().getMethod("D"); m.setAccessible(true); sReveal = m; }
-        m.invoke(svc);
-        Log.i(TAG, "reveal");
+    private void reveal() {
+        try {
+            if (!isHome() || portrait()) return;
+            if (fb(svc, "f0")) return;
+            View u = view("U");
+            if (u != null && u.getVisibility() == View.VISIBLE && !hiding) return;
+            hiding = false; hideForced = false;
+            cancelPending();
+            try { svc.getClass().getMethod("D").invoke(svc); } catch (Throwable t) { Log.e(TAG, "reveal D", t); }
+        } catch (Throwable t) { Log.e(TAG, "reveal", t); }
     }
 
-    /** Hide without the panel/notification-dismiss broadcasts of the normal hide path. */
     private void hideNow() {
-        View u = view("U");
-        if (u == null) return;
-        pendingHide = false; hiding = true; hideForced = true;
-        Object h = f(svc, "y0");
-        if (h instanceof Handler) ((Handler) h).removeCallbacksAndMessages(null);
-        u.animate().cancel();
-        u.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-        u.animate().scaleX(0.9f).scaleY(0.9f).alpha(0f).translationY(dp(8)).setDuration(180L)
-            .setInterpolator(new AccelerateInterpolator(2f))
-            .withEndAction(new Runnable() { public void run() { completeHide(); } }).start();
-    }
-
-    private void completeHide() {
         try {
-            Class<?> kc = Class.forName("Q1.k", true, svc.getClass().getClassLoader());
-            Constructor<?> c = null;
-            for (Constructor<?> x : kc.getDeclaredConstructors()) if (x.getParameterTypes().length == 2) c = x;
-            c.setAccessible(true);
-            ((Runnable) c.newInstance(Integer.valueOf(3), svc)).run();   // original "hide completion" -> our collapse hook
-        } catch (Throwable t) {
-            Log.e(TAG, "completeHide fallback", t);
-            View u = view("U"); if (u != null) u.setVisibility(View.GONE);
-            collapseNow();
-        }
+            if (hidden()) return;
+            hiding = true;
+            try { svc.getClass().getMethod("k").invoke(svc); } catch (Throwable t) { Log.e(TAG, "hide k", t); }
+        } catch (Throwable t) { Log.e(TAG, "hideNow", t); }
     }
 
-    private void toggle() throws Exception {
-        if (hidden()) {
-            fsOverride = fullscreen;
-            reveal();
-            pointerInZone = false; kbHold = true;
-            Log.i(TAG, "F4 show");
-        } else {
-            field(svc, "f0").setBoolean(svc, false);
-            kbHold = false;
-            hideNow();
-            Log.i(TAG, "F4 hide");
-        }
-    }
-
-    // ================= bottom-edge guard =================
-    // A floating dock leaves a gap under it. A pointer resting on the very screen edge is outside the dock window,
-    // so without this transparent strip the dock hides, the edge strip re-reveals it, and so on (flicker).
-    private final View.OnHoverListener guardHover = new View.OnHoverListener() {
-        @Override
-        public boolean onHover(View v, MotionEvent e) {
-            try {
-                boolean in = e.getActionMasked() != MotionEvent.ACTION_HOVER_EXIT;
-                if (in != pointerInZone) Log.i(TAG, "pointer " + (in ? "on edge guard" : "left edge guard"));
-                pointerInZone = in;
-                if (in) { kbHold = false; if (hiding && !hideForced) reveal(); }
-            } catch (Throwable t) { Log.e(TAG, "guardHover", t); }
-            return true;
-        }
-    };
-
-    private void ensureGuard(int gap) {
+    private void toggle() {
         try {
-            WindowManager w = wm(); WindowManager.LayoutParams dl = lp();
-            if (w == null || dl == null || gap < 1) return;
-            if (guard != null) {
-                if (guardPx != gap && guardLp != null) {
-                    guardLp.height = gap; w.updateViewLayout(guard, guardLp); guardPx = gap;
-                    Log.i(TAG, "edge guard resized " + gap + "px");
-                }
-                return;
-            }
-            View g = new View(ctx());
-            g.setOnHoverListener(guardHover);
-            WindowManager.LayoutParams p = new WindowManager.LayoutParams(
-                WindowManager.LayoutParams.MATCH_PARENT, gap, dl.type, dl.flags, PixelFormat.TRANSLUCENT);
-            p.gravity = Gravity.BOTTOM;
-            p.x = 0; p.y = 0;
-            w.addView(g, p);
-            guard = g; guardLp = p; guardPx = gap;
-            Log.i(TAG, "edge guard added " + gap + "px");
-        } catch (Throwable t) { Log.e(TAG, "ensureGuard", t); }
-    }
-
-    private void removeGuard() {
-        if (guard == null) return;
-        try {
-            WindowManager w = wm();
-            if (w != null) w.removeView(guard);
-            Log.i(TAG, "edge guard removed");
-        } catch (Throwable t) { Log.e(TAG, "removeGuard", t); }
-        guard = null; guardLp = null; guardPx = 0;
-    }
-
-    /** Each tick: size the guard to the real gap between the dock window and the bottom of the display. */
-    private void syncGuard(View z, boolean shown) {
-        boolean want = shown && !collapsed && !fb(svc, "f0") && !(fullscreen && !fsOverride);
-        if (!want || z == null || !z.isAttachedToWindow() || z.getDisplay() == null) { removeGuard(); return; }
-        if (z.getHeight() <= 0) return;
-        Point sz = new Point();
-        z.getDisplay().getRealSize(sz);
-        int gap = sz.y - screenRect(z).bottom;
-        if (gap < 2 || gap > dp(64)) { removeGuard(); return; }
-        ensureGuard(gap);
+            if (hidden()) reveal(); else hideNow();
+        } catch (Throwable t) { Log.e(TAG, "toggle", t); }
     }
 
     // ================= hover =================
@@ -380,19 +604,23 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
         try {
             int a = e.getActionMasked();
             if (hidden()) {
-                if (a == MotionEvent.ACTION_HOVER_ENTER || a == MotionEvent.ACTION_HOVER_MOVE) reveal();
-                else return true;      // never let the hide logic see events while hidden
+                if ((a == MotionEvent.ACTION_HOVER_ENTER || a == MotionEvent.ACTION_HOVER_MOVE) && isHome() && !portrait()) reveal();
+                else return true;
             }
             boolean in = a != MotionEvent.ACTION_HOVER_EXIT;
             if (!in && guard != null && e.getY() >= v.getHeight()) {
-                Log.i(TAG, "left dock downward - edge guard takes over");   // pointer slid into the gap under the dock
+                Log.i(TAG, "left dock downward - edge guard takes over");
             } else {
                 if (in != pointerInZone) Log.i(TAG, "pointer " + (in ? "on dock" : "left dock") + " (act=" + a + " y=" + Math.round(e.getY()) + ")");
                 pointerInZone = in;
+                try { GlassTheme.hover(svc, in); } catch (Throwable ignore) { }
             }
             if (in) {
                 kbHold = false;
-                if (hiding && !hideForced) reveal();   // pointer came back while the dock was sliding away
+                if (hiding && !hideForced) reveal();
+                magnify(e.getRawX());
+            } else {
+                unMagnify();
             }
         } catch (Throwable t) { Log.e(TAG, "hover", t); }
         return inner != null && inner.onHover(v, e);
@@ -428,7 +656,7 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
 
     private void controlShown(long now) {
         View u = view("U");
-        if (u == null || u.getAlpha() < 0.99f) return;       // animating in/out
+        if (u == null || u.getAlpha() < 0.99f) return;
         if (hiding) return;
         if (pendingHide && now - pendingSince > PENDING_TIMEOUT_MS) pendingHide = false;
         String why = holdReason();
@@ -526,7 +754,7 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
         if (z != null && z.isAttachedToWindow()) {
             Rect d = screenRect(z);
             d.inset(-6, -6);
-            if (d.contains(out)) return false;     // the dock's own window
+            if (d.contains(out)) return false;
         }
         return ownerIsSelf(w);
     }
@@ -612,6 +840,147 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
         } catch (Throwable t) { Log.e(TAG, "setFullscreen", t); }
     }
 
+    // ================= orientation lock =================
+    /** Clears the dock window's forced landscape orientation whenever YoukiDEX is not home. */
+    private void syncOrientation() {
+        try {
+            WindowManager.LayoutParams l = lp();
+            WindowManager w = wm();
+            View z = view("z0");
+            if (l == null || w == null || z == null || !z.isAttachedToWindow()) return;
+            if (l.screenOrientation != -1) {
+                l.screenOrientation = -1;
+                w.updateViewLayout(z, l);
+                Log.i(TAG, "orientation lock released (not home)");
+            }
+        } catch (Throwable t) { Log.e(TAG, "syncOrientation", t); }
+    }
+
+    // ================= magnification + micro-interactions =================
+    private View byId(String name) {
+        View z = view("z0");
+        if (z == null) return null;
+        int id = ctx().getResources().getIdentifier(name, "id", ctx().getPackageName());
+        return id == 0 ? null : z.findViewById(id);
+    }
+
+    private ViewGroup rv() {
+        View v = view("apps_lv");
+        return v instanceof ViewGroup ? (ViewGroup) v : null;
+    }
+
+    private void hookChild(View ch) {
+        if (ch == null || "press_hooked".equals(ch.getTag())) return;
+        ch.setTag("press_hooked");
+        ch.setOnTouchListener((v, e) -> {
+            int a = e.getActionMasked();
+            if (a == MotionEvent.ACTION_DOWN) {
+                v.animate().cancel();
+                v.animate().scaleX(0.86f).scaleY(0.86f)
+                    .setDuration(70).setInterpolator(EASE_OUT_QUART).start();
+            } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                v.animate().scaleX(1f).scaleY(1f)
+                    .setDuration(160)
+                    .setInterpolator(new android.view.animation.OvershootInterpolator(1.6f)).start();
+            }
+            return false;
+        });
+    }
+
+    /** macOS-style magnification: icons near the pointer grow, neighbours follow with falloff. */
+    private void magnify(float rawX) {
+        try {
+            ViewGroup rv = rv();
+            if (rv == null) return;
+            int n = rv.getChildCount();
+            int[] loc = new int[2];
+            for (int i = 0; i < n; i++) {
+                View ch = rv.getChildAt(i);
+                if (ch == null || ch.getWidth() == 0) continue;
+                hookChild(ch);
+                ch.getLocationOnScreen(loc);
+                float center = loc[0] + ch.getWidth() * 0.5f;
+                float dist = rawX - center;
+                float sigma = Math.max(dp(22), ch.getWidth() * 1.1f);
+                float s = 1f + 0.30f * (float) Math.exp(-(dist * dist) / (2 * sigma * sigma));
+                ch.animate().cancel();
+                ch.setPivotY(ch.getHeight());
+                ch.setScaleX(s);
+                ch.setScaleY(s);
+                ch.setTranslationY(-(s - 1f) * ch.getHeight() * 0.55f);
+            }
+        } catch (Throwable t) { Log.e(TAG, "magnify", t); }
+    }
+
+    private void unMagnify() {
+        try {
+            ViewGroup rv = rv();
+            if (rv == null) return;
+            for (int i = 0; i < rv.getChildCount(); i++) {
+                View ch = rv.getChildAt(i);
+                if (ch == null) continue;
+                ch.setPivotY(ch.getHeight());
+                ch.animate().scaleX(1f).scaleY(1f).translationY(0f)
+                    .setDuration(180).setInterpolator(EASE_OUT_QUART).start();
+            }
+        } catch (Throwable t) { Log.e(TAG, "unMagnify", t); }
+    }
+
+    /** Pulse the artwork whenever the media title changes. */
+    private void pulseOnTitleChange() {
+        try {
+            View mt = byId("media_title");
+            if (!(mt instanceof TextView)) return;
+            String title = String.valueOf(((TextView) mt).getText());
+            if (lastMediaTitle == null) { lastMediaTitle = title; return; }
+            if (!title.equals(lastMediaTitle)) {
+                lastMediaTitle = title;
+                animateMediaArtworkPulse();
+            }
+        } catch (Throwable t) { Log.e(TAG, "pulse", t); }
+    }
+
+    /** Search pill grows slightly and springs when the field gets focus. */
+    private void hookSearch() {
+        try {
+            if (searchHooked) return;
+            View et = byId("taskbar_search_input");
+            if (!(et instanceof android.widget.EditText)) return;
+            searchHooked = true;
+            final View section = byId("search_section");
+            et.setOnFocusChangeListener((v, has) -> {
+                if (section == null) return;
+                section.animate().cancel();
+                section.setPivotX(0f);
+                section.animate()
+                    .scaleX(has ? 1.06f : 1f)
+                    .scaleY(has ? 1.06f : 1f)
+                    .setDuration(has ? 180 : 140)
+                    .setInterpolator(EASE_OUT_QUART)
+                    .start();
+            });
+        } catch (Throwable t) { Log.e(TAG, "hookSearch", t); }
+    }
+
+    /** When the Start Menu closes, dismiss the power menu too. */
+    private void closePowerWithMenu() {
+        try {
+            Object s = f(svc, "S");
+            long now = SystemClock.uptimeMillis();
+            if (s != null) { if (powerSeenAt == 0L) powerSeenAt = now; } else { powerSeenAt = 0L; }
+            View q = view("Q");
+            if (q == null) return;
+            boolean shown = q.isAttachedToWindow() && q.getVisibility() == View.VISIBLE;
+            if (lastMenuShown == null) { lastMenuShown = shown; return; }
+            boolean was = lastMenuShown;
+            lastMenuShown = shown;
+            if (!was || shown) return;
+            if (s == null || now - powerSeenAt < 350L) return;
+            svc.getClass().getMethod("l").invoke(svc);
+            Log.i(TAG, "start menu closed -> power menu closed");
+        } catch (Throwable t) { Log.e(TAG, "closePowerWithMenu", t); }
+    }
+
     // ================= ticker =================
     private void ensureTicking() {
         if (!ticking) { ticking = true; detachedTicks = 0; handler().postDelayed(this, TICK_MS); }
@@ -622,6 +991,12 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
         if (sCurrent != this) { ticking = false; return; }
         try {
             long now = SystemClock.uptimeMillis();
+            GlassTheme.tick(svc);
+            syncOrientation();
+            pulseOnTitleChange();
+            hookClock();
+            hookSearch();
+            closePowerWithMenu();
             View z = view("z0");
             boolean attached = z != null && z.isAttachedToWindow();
             if (attached) { everAttached = true; detachedTicks = 0; }
@@ -636,6 +1011,7 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
                 }
                 View u = view("U");
                 boolean shown = u != null && u.getVisibility() == View.VISIBLE;
+                if (shown && !hiding && (!isHome() || portrait()) && interactionReason() == null) { Log.i(TAG, (!isHome() ? "not home" : "portrait") + ": hiding dock"); hideNow(); }
                 syncGuard(z, shown);
                 if (collapsed) {
                     if (shown) {
@@ -652,5 +1028,57 @@ public final class DockActivation implements View.OnHoverListener, Runnable {
         } catch (Throwable t) { Log.e(TAG, "tick", t); }
         handler().postDelayed(this, TICK_MS);
     }
+
+    // ================= edge guard =================
+    private void ensureGuard(int gap) {
+        if (guard != null && guardPx == gap) return;
+        removeGuard();
+        try {
+            View z = view("z0");
+            if (z == null || !z.isAttachedToWindow()) return;
+            Context c = ctx();
+            WindowManager wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
+            guard = new View(c);
+            guard.setBackgroundColor(0x00000000);
+            guard.setOnHoverListener((v, e) -> {
+                if (e.getActionMasked() == MotionEvent.ACTION_HOVER_ENTER && !hidden()) {
+                    Log.i(TAG, "edge guard hover enter -> reveal");
+                    reveal();
+                }
+                return true;
+            });
+            guardLp = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.MATCH_PARENT, gap,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
+                PixelFormat.TRANSLUCENT
+            );
+            guardLp.gravity = Gravity.BOTTOM;
+            guardLp.setTitle("YoukiDEX Dock Guard");
+            guardPx = gap;
+            wm.addView(guard, guardLp);
+        } catch (Throwable t) { Log.e(TAG, "ensureGuard", t); }
+    }
+
+    private void removeGuard() {
+        try {
+            if (guard != null) {
+                WindowManager wm = wm();
+                if (wm != null && guard.isAttachedToWindow()) wm.removeViewImmediate(guard);
+                Log.i(TAG, "edge guard removed");
+            }
+        } catch (Throwable t) { Log.e(TAG, "removeGuard", t); }
+        guard = null; guardLp = null; guardPx = 0;
+    }
+
+    private void syncGuard(View z, boolean shown) {
+        boolean want = shown && !collapsed && !fb(svc, "f0") && !(fullscreen && !fsOverride);
+        if (!want || z == null || !z.isAttachedToWindow() || z.getDisplay() == null) { removeGuard(); return; }
+        if (z.getHeight() <= 0) return;
+        Point sz = new Point();
+        z.getDisplay().getRealSize(sz);
+        int gap = sz.y - screenRect(z).bottom;
+        if (gap < 2 || gap > dp(64)) { removeGuard(); return; }
+        ensureGuard(gap);
+    }
 }
-// END-OF-FILE
