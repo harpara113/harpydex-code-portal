@@ -3034,6 +3034,13 @@
     throw v7
 
     :goto_14
+    iget-object v21, v1, Lcom/youki/dex/services/DockService;->n0:Landroidx/recyclerview/widget/RecyclerView;
+    if-eqz v21, :app_list_anim_done
+    invoke-virtual {v21}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/W;
+    move-result-object v22
+    if-eqz v22, :app_list_anim_done
+    invoke-virtual {v22}, Landroidx/recyclerview/widget/W;->notifyDataSetChanged()V
+    :app_list_anim_done
     iget-object v0, v1, Lcom/youki/dex/services/DockService;->Q:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_3e
